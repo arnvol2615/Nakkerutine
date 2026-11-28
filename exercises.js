@@ -3,7 +3,7 @@
 // Felter:
 //   id            unik, kun små bokstaver/tall/bindestrek
 //   navn          vises i appen
-//   kategori      bevegelighet | styrke | toying | oyne | nerveglidning
+//   kategori      losne | bevegelighet | oyne | nerveglidning | styrke | toying | pust
 //   varighet      sekunder (per side hvis sider: true)
 //   sider         true = gjøres på venstre og høyre side
 //   beskrivelse   kort forklaring (leses også opp)
@@ -12,13 +12,15 @@
 //   utstyr        valgfritt, liste
 //   illustrasjon  valgfritt, filnavn i mappen illustrasjoner/
 //   kilde         valgfritt, lenke til reel/video
+//   fokus         true = prioriteres i dagens økt (viktigst for deg)
 //   eksempel      true = generell eksempeløvelse, bytt ut/juster med dine egne
 
 window.EXERCISES = [
   {
     id: "hoderulling-blokk",
+    fokus: true,
     navn: "Hoderulling på blokk",
-    kategori: "bevegelighet",
+    kategori: "losne",
     varighet: 60,
     beskrivelse: "Ligg på magen med armene ut i T og pannen på en yogablokk. Rull hodet rolig over til det ene kinnet, tilbake til pannen, og over til det andre kinnet.",
     tips: "Myke, rolige bevegelser. La nakken være avslappet – bevegelse, ikke tøying.",
@@ -27,7 +29,29 @@ window.EXERCISES = [
     kilde: ""
   },
   {
+    id: "ball-bakhode",
+    fokus: true,
+    navn: "Ball under bakhodet",
+    kategori: "losne",
+    varighet: 90,
+    beskrivelse: "Ligg på ryggen med bøyde knær. Legg to tennisballer i en sokk under skillet mellom nakke og hode. La hodet synke tungt ned og pust rolig. Gjør gjerne små, rolige ja-nikk oppå ballene.",
+    tips: "Trykket skal kjennes godt, ikke skarpt. Bruk et håndkle over ballene om det blir for hardt.",
+    utstyr: ["matte", "2 tennisballer i en sokk"],
+    illustrasjon: "ball-bakhode.svg"
+  },
+  {
+    id: "rotasjon-hake-inn",
+    fokus: true,
+    navn: "Rotasjon med haken inne",
+    kategori: "losne",
+    varighet: 45,
+    beskrivelse: "Sitt rett. Trekk haken helt inn og hold den der. Drei hodet rolig til den ene siden, tilbake, og til den andre. Vekselvis.",
+    tips: "Med haken inne skjer rotasjonen mest i de øverste nakkeleddene. Et godt alternativ til å «knekke» nakken.",
+    forsiktig: "Rolig og kontrollert, ingen rykk."
+  },
+  {
     id: "chin-tuck",
+    fokus: true,
     navn: "Chin tucks",
     kategori: "styrke",
     varighet: 45,
@@ -38,6 +62,7 @@ window.EXERCISES = [
   },
   {
     id: "haknikk-liggende",
+    fokus: true,
     navn: "Haknikk liggende",
     kategori: "styrke",
     varighet: 45,
@@ -45,6 +70,16 @@ window.EXERCISES = [
     tips: "Liten bevegelse. Kjenn at de dype musklene foran på halsen jobber, ikke de store på siden.",
     utstyr: ["matte"],
     eksempel: true
+  },
+  {
+    id: "hodeloft-liggende",
+    fokus: true,
+    navn: "Hodeløft med haken inne",
+    kategori: "styrke",
+    varighet: 45,
+    beskrivelse: "Ligg på ryggen. Gjør et haknikk, og løft så hodet bare 1–2 cm fra underlaget med haken fortsatt inne. Hold 5–10 sekunder, senk rolig. Gjenta.",
+    tips: "Neste steg etter haknikk liggende. Haken skal ikke skyte fram.",
+    utstyr: ["matte"]
   },
   {
     id: "nakkerotasjon",
@@ -144,12 +179,32 @@ window.EXERCISES = [
   },
   {
     id: "blikk-hode-motsatt",
+    fokus: true,
     navn: "Blikk og hode motsatt vei",
     kategori: "oyne",
     varighet: 30,
     beskrivelse: "Se på et punkt rett fram. Drei hodet til én side mens øynene går til motsatt side. Tilbake til midten, så andre veien.",
     tips: "Langsomt. Stopp hvis du blir svimmel.",
     eksempel: true
+  },
+  {
+    id: "blikkstabilisering",
+    fokus: true,
+    navn: "Blikkstabilisering",
+    kategori: "oyne",
+    varighet: 30,
+    beskrivelse: "Se på en bokstav på veggen i øyehøyde, ca. en meter unna. Drei hodet rolig fra side til side mens du holder bokstaven skarp. Øk farten litt bare hvis bokstaven fortsatt er skarp.",
+    tips: "Kan også gjøres med ja-bevegelser (opp og ned).",
+    forsiktig: "Litt svimmelhet under øvelsen er greit, men den skal gi seg innen et par minutter. Ta en pause om det blir mye."
+  },
+  {
+    id: "finn-midten",
+    fokus: true,
+    navn: "Finn midten med lukkede øyne",
+    kategori: "oyne",
+    varighet: 45,
+    beskrivelse: "Sitt rett og se på et punkt rett fram (f.eks. en lapp på veggen). Lukk øynene, drei hodet til siden, og drei tilbake til der du tror midten er. Åpne øynene og se hvor nær du traff.",
+    tips: "Med en laserpenn eller hodelykt festet på hodet ser du nøyaktig hvor du treffer. Vekselvis til begge sider, og etter hvert opp/ned."
   },
   {
     id: "naer-fjern-fokus",
@@ -178,5 +233,14 @@ window.EXERCISES = [
     beskrivelse: "Legg underarmen mot dørkarmen i skulderhøyde. Ta et lite steg fram til du kjenner et mildt tøy foran i brystet.",
     utstyr: ["døråpning"],
     eksempel: true
+  },
+  {
+    id: "magepust",
+    fokus: true,
+    navn: "Rolig magepust",
+    kategori: "pust",
+    varighet: 60,
+    beskrivelse: "Ligg eller sitt godt. En hånd på magen. Pust inn gjennom nesen i ca. 4 sekunder så magen hever seg, og ut litt lengre, ca. 6 sekunder. La skuldrene og kjeven være tunge.",
+    tips: "Roer ned et anspent nervesystem. Fin avslutning på økten."
   }
 ];

@@ -148,3 +148,25 @@ details.ovelse .innhold img { width: 100%; max-height: 220px; object-fit: contai
 @media (prefers-color-scheme: dark) { .ikon.hoved { color: #04342C; } }
 .neste-ovelse { text-align: center; margin-top: 12px; min-height: 1.3em; }
 .ferdig .spiller-innhold { gap: 8px; }
+
+/* Logg */
+.glider { display: grid; grid-template-columns: 1fr auto; align-items: center; margin: 14px 0 4px; }
+.glider label { font-weight: 600; }
+.glider output { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 2ch; text-align: right; }
+.glider input { grid-column: 1 / -1; width: 100%; accent-color: var(--aksent); height: 28px; }
+textarea {
+  width: 100%; margin-top: 4px; padding: 10px 12px; border-radius: 10px; font: inherit;
+  border: 1px solid var(--linje); background: var(--bg); color: var(--tekst); resize: vertical;
+}
+.melding { min-height: 1.3em; text-align: center; margin-top: 6px; color: var(--aksent); }
+.graf svg { width: 100%; height: auto; display: block; }
+.graf .grid { stroke: var(--linje); stroke-width: 1; }
+.graf .akse { fill: var(--dempet); font-size: 11px; }
+.graf .oktdag, .oktdag-merke { fill: var(--aksent); background: var(--aksent); }
+.forklaring { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .8rem; color: var(--dempet); margin-top: 8px; }
+.forklaring span { display: inline-flex; align-items: center; gap: 6px; }
+.forklaring i { display: inline-block; width: 20px; border-top: 2px solid; }
+.oktdag-merke { display: inline-block; width: 8px; height: 8px; border-radius: 2px; }
+.logg-liste { list-style: none; padding: 0; margin: 0 0 12px; }
+.logg-liste li { display: flex; flex-direction: column; padding: 8px 0; border-top: 1px solid var(--linje); }
+.faner button { padding: 8px 12px; }

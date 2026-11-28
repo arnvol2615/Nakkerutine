@@ -2,11 +2,12 @@
 
 En enkel nettside med en kunnskapsbase over nakkeøvelser og et forslag til dagens økt på ca. 10 minutter, med timer og opplesning.
 
-- **I dag**: Dagens økt er satt sammen med øvelser fra hver kategori (bevegelighet, øyne, nerveglidning, styrke, tøying). Forslaget er det samme hele dagen. «Nytt forslag» lager et nytt, og øvelser du har gjort de siste to dagene kommer sjeldnere med.
+- **I dag**: Dagens økt har fast innhold: én øvelse som løsner øverst i nakken, én for øyne og balanse, én for styrke og kontroll, én for bevegelighet, og rolig pust til slutt. Resten fylles med variasjon. Øvelser merket `fokus: true` velges oftere. Forslaget er det samme hele dagen, og «Nytt forslag» lager et nytt. Øvelser du har gjort de siste to dagene kommer sjeldnere med.
 - **Øktvisning**: Appen styrer tiden. Den piper ved 3-2-1, leser opp neste øvelse og holder skjermen våken.
+- **Logg**: Gi nakke, svimmelhet og energi en karakter fra 0 til 10 hver dag, med et valgfritt notat. En graf viser de siste 30 dagene og hvilke dager du gjennomførte en økt. Loggen kan lastes ned som regneark.
 - **Øvelser**: Hele biblioteket, med søk og filter. «Prøv denne» kjører én øvelse alene.
 
-Historikken lagres bare i nettleseren på enheten (localStorage), ikke på nettet.
+Historikken og loggen lagres bare i nettleseren på enheten (localStorage), ikke på nettet.
 
 ## Legge til eller endre øvelser
 
@@ -16,7 +17,8 @@ Alle øvelser ligger i [`exercises.js`](exercises.js). Kopier en oppføring og e
 {
   id: "min-ovelse",            // unik, små bokstaver og bindestrek
   navn: "Min øvelse",
-  kategori: "bevegelighet",    // bevegelighet | styrke | toying | oyne | nerveglidning
+  kategori: "bevegelighet",    // losne | bevegelighet | oyne | nerveglidning | styrke | toying | pust
+  fokus: true,                 // valgfritt: velges oftere i dagens økt
   varighet: 45,                // sekunder (per side hvis sider: true)
   sider: false,
   beskrivelse: "Kort forklaring.",

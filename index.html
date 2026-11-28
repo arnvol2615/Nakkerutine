@@ -16,6 +16,7 @@
   <nav class="faner" role="tablist">
     <button role="tab" data-vis="idag" aria-selected="true">I dag</button>
     <button role="tab" data-vis="ovelser" aria-selected="false">Øvelser</button>
+    <button role="tab" data-vis="logg" aria-selected="false">Logg</button>
   </nav>
 </header>
 
@@ -43,6 +44,45 @@
     <input type="search" id="sok" placeholder="Søk i øvelser" aria-label="Søk i øvelser">
     <div class="filtre" id="filtre"></div>
     <div id="bibliotek"></div>
+  </section>
+
+  <section id="vis-logg" class="vis" hidden>
+    <div class="kort">
+      <h2>Hvordan har du det i dag?</h2>
+      <p class="liten">Nakke og svimmelhet: 0 = ingenting, 10 = verst. Energi: 0 = helt tom, 10 = full av energi.</p>
+      <div class="glider">
+        <label for="logg-nakke">Nakke</label><output id="logg-nakke-v">0</output>
+        <input type="range" id="logg-nakke" min="0" max="10" step="1" value="0">
+      </div>
+      <div class="glider">
+        <label for="logg-svimmel">Svimmelhet</label><output id="logg-svimmel-v">0</output>
+        <input type="range" id="logg-svimmel" min="0" max="10" step="1" value="0">
+      </div>
+      <div class="glider">
+        <label for="logg-energi">Energi</label><output id="logg-energi-v">5</output>
+        <input type="range" id="logg-energi" min="0" max="10" step="1" value="5">
+      </div>
+      <label class="liten" for="logg-notat">Notat (valgfritt): søvn, stress, mye skjerm, hodepine …</label>
+      <textarea id="logg-notat" rows="2" maxlength="500"></textarea>
+      <button class="knapp primar stor" id="logg-lagre">Lagre</button>
+      <p class="liten melding" id="logg-melding" aria-live="polite"></p>
+    </div>
+    <div class="kort">
+      <h3>Siste 30 dager</h3>
+      <div id="logg-graf" class="graf"></div>
+      <div class="forklaring">
+        <span><i style="border-color:#D85A30"></i>Nakke</span>
+        <span><i style="border-color:#7F77DD;border-top-style:dashed"></i>Svimmelhet</span>
+        <span><i style="border-color:#1D9E75;border-top-style:dotted"></i>Energi</span>
+        <span><b class="oktdag-merke"></b>Økt gjennomført</span>
+      </div>
+    </div>
+    <div class="kort">
+      <h3>Registreringer</h3>
+      <ul class="logg-liste" id="logg-liste"></ul>
+      <button class="knapp" id="logg-last-ned">Last ned som regneark (CSV)</button>
+      <p class="liten">Loggen lagres bare på denne enheten.</p>
+    </div>
   </section>
 </main>
 
@@ -77,7 +117,8 @@
     <p class="fase">Ferdig</p>
     <h2>Bra jobba!</h2>
     <p id="ferdig-info"></p>
-    <button class="knapp primar stor" id="ferdig-ok">Tilbake</button>
+    <button class="knapp primar stor" id="ferdig-logg">Logg hvordan du har det</button>
+    <button class="knapp stor" id="ferdig-ok">Tilbake</button>
   </div>
 </section>
 

@@ -3,16 +3,19 @@
 
 // ---------- Oppsett ----------
 const KAT = {
-  bevegelighet:  { navn: 'Bevegelighet',  rekkefolge: 1 },
-  oyne:          { navn: 'Øyne',          rekkefolge: 2 },
-  nerveglidning: { navn: 'Nerveglidning', rekkefolge: 3 },
-  styrke:        { navn: 'Styrke',        rekkefolge: 4 },
-  toying:        { navn: 'Tøying',        rekkefolge: 5 },
+  losne:         { navn: 'Løsne øverst i nakken', kort: 'Løs', rekkefolge: 1 },
+  bevegelighet:  { navn: 'Bevegelighet',          kort: 'Bev', rekkefolge: 2 },
+  oyne:          { navn: 'Øyne og balanse',       kort: 'Øye', rekkefolge: 3 },
+  nerveglidning: { navn: 'Nerveglidning',         kort: 'Ner', rekkefolge: 4 },
+  styrke:        { navn: 'Styrke og kontroll',    kort: 'Sty', rekkefolge: 5 },
+  toying:        { navn: 'Tøying',                kort: 'Tøy', rekkefolge: 6 },
+  pust:          { navn: 'Avspenning',            kort: 'Pust', rekkefolge: 7 },
 };
-// Hvor mange øvelser fra hver kategori dagens økt starter med
-const MAL = [['bevegelighet', 2], ['oyne', 1], ['nerveglidning', 1], ['styrke', 2], ['toying', 1]];
+// Fast innhold i hver økt: [kategori, antall]. Resten fylles med variasjon.
+// Fokus: løsne øverst i nakken, dyp nakkekontroll, øye/balanse, rolig avslutning.
+const MAL = [['losne', 1], ['oyne', 1], ['styrke', 1], ['bevegelighet', 1], ['pust', 1]];
 // Maks antall øvelser per kategori i én økt
-const MAKS = { oyne: 2, nerveglidning: 2, toying: 3 };
+const MAKS = { losne: 2, bevegelighet: 2, oyne: 2, nerveglidning: 1, styrke: 2, toying: 1, pust: 1 };
 const MAAL_SEK = 600;   // ca. 10 minutter
 const KLAR_SEK = 7;     // "gjør deg klar" før hver øvelse
 const BYTT_SEK = 4;     // bytte side
@@ -62,7 +65,8 @@ function nyligeIds(dager = 2) {
 function lagOkt(seed) {
   const rng = mulberry32(hash(seed));
   const nylig = nyligeIds();
-  const vekt = e => (nylig.has(e.id) ? 0.25 : 1);
+  // fokus-øvelser velges oftere, nylig gjorte sjeldnere
+  const vekt = e => (e.fokus ? 3 : 1) * (nylig.has(e.id) ? 0.25 : 1);
   const valgt = [];
   const brukt = new Set();
   const plukk = kandidater => {
@@ -102,7 +106,7 @@ function dagensPlan(nyVariant = false) {
 function minibilde(ex) {
   return ex.illustrasjon
     ? `<img class="minibilde" src="${esc(illuSti(ex))}" alt="">`
-    : `<span class="minibilde tom">${esc(KAT[ex.kategori]?.navn.slice(0, 3) ?? '')}</span>`;
+    : `<span class="minibilde tom">${esc(KAT[ex.kategori]?.kort ?? '')}</span>`;
 }
 
 function visIdag() {
@@ -347,13 +351,95 @@ function fullfor() {
   visIdag();
 }
 
+// ---------- Symptomlogg ----------
+// Én registrering per dag: { dato, tid, nakke, svimmel, energi, notat }
+const MAAL = [
+  { k: 'nakke',   navn: 'Nakke',       farge: '#D85A30', strek: '' },
+  { k: 'svimmel', navn: 'Svimmelhet',  farge: '#7F77DD', strek: '6 4' },
+  { k: 'energi',  navn: 'Energi',      farge: '#1D9E75', strek: '2 4' },
+];
+const logg = () => lager.hent('logg', []);
+
+function visLogg() {
+  const alle = logg();
+  const idag = alle.find(l => l.dato === dagNokkel());
+  const forrige = idag || alle[alle.length - 1];
+  for (const m of MAAL) {
+    const v = forrige ? forrige[m.k] : (m.k === 'energi' ? 5 : 0);
+    $(`#logg-${m.k}`).value = v;
+    $(`#logg-${m.k}-v`).textContent = v;
+  }
+  $('#logg-notat').value = idag?.notat || '';
+  $('#logg-lagre').textContent = idag ? 'Oppdater dagens registrering' : 'Lagre';
+  tegnGraf(alle);
+  const oktDager = new Set(historikk().filter(h => h.full).map(h => h.dato));
+  $('#logg-liste').innerHTML = alle.length ? alle.slice().reverse().slice(0, 60).map(l => `
+    <li><span class="liten">${esc(new Date(l.dato + 'T12:00').toLocaleDateString('no', { weekday: 'short', day: 'numeric', month: 'short' }))}${oktDager.has(l.dato) ? ' · økt' : ''}</span>
+      <span>Nakke ${l.nakke} · Svimmel ${l.svimmel} · Energi ${l.energi}</span>
+      ${l.notat ? `<span class="liten">${esc(l.notat)}</span>` : ''}
+    </li>`).join('') : '<li class="liten">Ingen registreringer ennå.</li>';
+}
+
+function tegnGraf(alle) {
+  const W = 360, H = 180, V = 26, T = 10, B = 30, dager = 30;
+  const x = i => V + (i / (dager - 1)) * (W - V - 10);
+  const y = v => T + (1 - v / 10) * (H - T - B);
+  const datoer = [];
+  for (let i = dager - 1; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); datoer.push(dagNokkel(d)); }
+  const perDag = Object.fromEntries(alle.map(l => [l.dato, l]));
+  const oktDager = new Set(historikk().filter(h => h.full).map(h => h.dato));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Symptomer siste 30 dager">`;
+  for (const v of [0, 5, 10]) svg += `<line x1="${V}" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${V - 8}" y="${y(v) + 4}" text-anchor="end" class="akse">${v}</text>`;
+  datoer.forEach((d, i) => {
+    if (oktDager.has(d)) svg += `<rect x="${x(i) - 4}" y="${H - B + 8}" width="8" height="8" rx="2" class="oktdag"/>`;
+  });
+  svg += `<text x="${V}" y="${H - 2}" class="akse">${esc(new Date(datoer[0] + 'T12:00').toLocaleDateString('no', { day: 'numeric', month: 'short' }))}</text>`;
+  svg += `<text x="${W - 10}" y="${H - 2}" text-anchor="end" class="akse">i dag</text>`;
+  for (const m of MAAL) {
+    const pkt = datoer.map((d, i) => perDag[d] ? [x(i), y(perDag[d][m.k])] : null);
+    // linja går mellom registrerte dager, også over dager uten registrering
+    const med = pkt.filter(Boolean);
+    if (med.length > 1) svg += `<polyline fill="none" stroke="${m.farge}" stroke-width="2" stroke-dasharray="${m.strek}" stroke-linejoin="round" points="${med.map(p => p.join(',')).join(' ')}"/>`;
+    pkt.forEach(p => { if (p) svg += `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${m.farge}"/>`; });
+  }
+  $('#logg-graf').innerHTML = svg + '</svg>';
+}
+
+function lagreLogg() {
+  const alle = logg().filter(l => l.dato !== dagNokkel());
+  const ny = { dato: dagNokkel(), tid: Date.now(), notat: $('#logg-notat').value.trim().slice(0, 500) };
+  for (const m of MAAL) ny[m.k] = Number($(`#logg-${m.k}`).value);
+  alle.push(ny);
+  alle.sort((a, b) => a.dato.localeCompare(b.dato));
+  lager.sett('logg', alle.slice(-1000));
+  visLogg();
+  $('#logg-melding').textContent = 'Lagret.';
+  setTimeout(() => { $('#logg-melding').textContent = ''; }, 2500);
+}
+
+function lastNed() {
+  const oktDager = new Set(historikk().filter(h => h.full).map(h => h.dato));
+  const rader = [['dato', 'nakke', 'svimmelhet', 'energi', 'okt', 'notat']]
+    .concat(logg().map(l => [l.dato, l.nakke, l.svimmel, l.energi, oktDager.has(l.dato) ? 'ja' : 'nei', '"' + (l.notat || '').replace(/"/g, '""') + '"']));
+  const blob = new Blob(['﻿' + rader.map(r => r.join(';')).join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `nakkerutine-logg-${dagNokkel()}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 // ---------- Hendelser ----------
 function byttVis(navn) {
   document.querySelectorAll('.faner button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.vis === navn)));
-  $('#vis-idag').hidden = navn !== 'idag';
-  $('#vis-ovelser').hidden = navn !== 'ovelser';
-  if (navn === 'ovelser') visBibliotek(); else visIdag();
+  for (const v of ['idag', 'ovelser', 'logg']) $('#vis-' + v).hidden = navn !== v;
+  if (navn === 'ovelser') visBibliotek(); else if (navn === 'logg') visLogg(); else visIdag();
+  window.scrollTo(0, 0);
 }
+for (const m of MAAL) $(`#logg-${m.k}`).addEventListener('input', e => { $(`#logg-${m.k}-v`).textContent = e.target.value; });
+$('#logg-lagre').addEventListener('click', lagreLogg);
+$('#logg-last-ned').addEventListener('click', lastNed);
+$('#ferdig-logg').addEventListener('click', () => { $('#ferdig').hidden = true; byttVis('logg'); });
 document.querySelectorAll('.faner button').forEach(b => b.addEventListener('click', () => byttVis(b.dataset.vis)));
 $('#ny-okt').addEventListener('click', () => { dagensPlan(true); visIdag(); });
 $('#start').addEventListener('click', () => startSpiller(dagensPlan().ids, true));
