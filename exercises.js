@@ -654,6 +654,15 @@ window.EXERCISES = [
     beskrivelse: "Stå på alle fire med hendene under skuldrene og strake armer. Press gulvet unna så skulderbladene glir fra hverandre og øvre rygg runder seg litt. Senk rolig så skulderbladene glir mot hverandre. Armene er strake hele tiden.",
     tips: "Tyngre varianter: på albuene (underarmene i gulvet), eller med strake ben som i en planke. Hold nakken i forlengelse av ryggen.",
     utstyr: ["matte"]
+  },
+  {
+    id: "albuesirkler",
+    stilling: "staende",
+    navn: "Albuesirkler",
+    kategori: "bevegelighet",
+    varighet: 45,
+    beskrivelse: "Legg fingertuppene på skuldrene. Lag store, rolige sirkler med albuene: fram og sammen foran brystet, opp, ut til siden og ned bak. Bytt retning halvveis.",
+    tips: "Gjør sirklene så store du kan uten smerte, og kjenn at skulderbladene beveger seg. Hold nakken avslappet og blikket rett fram."
   }
 ];
 
