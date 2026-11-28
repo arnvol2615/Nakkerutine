@@ -1,6 +1,6 @@
 // Gjør appen tilgjengelig offline. Viser lagret versjon med en gang
 // og henter ny versjon i bakgrunnen (vises ved neste åpning).
-const CACHE = 'nakkerutine-v6';
+const CACHE = 'nakkerutine-v7';
 const FILER = [
   './', 'index.html', 'style.css', 'app.js', 'exercises.js', 'manifest.webmanifest', 'icon.svg',
   'illustrasjoner/hoderulling-blokk.svg', 'illustrasjoner/chin-tuck.svg',

@@ -10,6 +10,7 @@ const KAT = {
   styrke:        { navn: 'Styrke og kontroll',    kort: 'Sty', rekkefolge: 5 },
   toying:        { navn: 'Tøying',                kort: 'Tøy', rekkefolge: 6 },
   pust:          { navn: 'Avspenning',            kort: 'Pust', rekkefolge: 7 },
+  massasje:      { navn: 'Selvmassasje',          kort: 'Mas', rekkefolge: 8 },
 };
 // Fast innhold i hver økt: [kategori, antall]. Resten fylles med variasjon.
 // Fokus: løsne øverst i nakken, dyp nakkekontroll, øye/balanse, rolig avslutning.
@@ -21,7 +22,9 @@ const KLAR_SEK = 7;     // "gjør deg klar" før hver øvelse
 const BYTT_SEK = 4;     // bytte side
 
 const EX = window.EXERCISES || [];
-const RUTINER = (window.RUTINER || []).map(r => ({ ...r, ovelser: r.ovelser.filter(id => EX.some(e => e.id === id)) }));
+// Et punkt i en rutine er enten en id, eller { id, runder } for flere runder med pause imellom
+const punkt = x => (typeof x === 'string' ? { id: x, runder: 1 } : { runder: 1, ...x });
+const RUTINER = (window.RUTINER || []).map(r => ({ ...r, ovelser: r.ovelser.map(punkt).filter(p => EX.some(e => e.id === p.id)) }));
 // Øvelser som kan velges til dagens økt (idag: false = bare i faste rutiner)
 const EX_IDAG = EX.filter(e => e.idag !== false);
 const byId = Object.fromEntries(EX.map(e => [e.id, e]));
@@ -39,7 +42,11 @@ const dagNokkel = (d = new Date()) =>
 const mmss = s => `${Math.floor(s / 60)}:${String(Math.max(0, Math.floor(s % 60))).padStart(2, '0')}`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const illuSti = ex => ex.illustrasjon ? 'illustrasjoner/' + ex.illustrasjon : '';
-const ovelseSek = ex => ex.varighet * (ex.sider ? 2 : 1) + (ex.sider ? BYTT_SEK : 0) + KLAR_SEK;
+const PAUSE_SEK = 20;   // pause mellom runder
+const ovelseSek = (ex, runder = 1) =>
+  (ex.varighet * (ex.sider ? 2 : 1) + (ex.sider ? BYTT_SEK : 0)) * runder + (runder - 1) * PAUSE_SEK + KLAR_SEK;
+const tidTekst = (ex, runder = 1) =>
+  (ex.sider ? `2 × ${ex.varighet}s` : `${ex.varighet}s`) + (runder > 1 ? ` · ${runder} runder` : '');
 
 function hash(str) {
   let h = 1779033703 ^ str.length;
@@ -137,17 +144,21 @@ function visIdag() {
 // ---------- Visning: Rutiner ----------
 function visRutiner() {
   $('#rutiner').innerHTML = RUTINER.length ? RUTINER.map(r => {
-    const oks = r.ovelser.map(id => byId[id]);
-    const sek = oks.reduce((s, e) => s + ovelseSek(e), 0);
+    const sek = r.ovelser.reduce((s, p) => s + ovelseSek(byId[p.id], p.runder), 0);
+    const sist = historikk().filter(h => h.rutine === r.id).pop();
+    const igaar = new Date(); igaar.setDate(igaar.getDate() - 1);
+    const forTidlig = r.hvileDag && sist && (sist.dato === dagNokkel() || sist.dato === dagNokkel(igaar));
     return `<div class="kort okt">
       <h2>${esc(r.navn)}</h2>
-      <p class="liten">${oks.length} øvelser · ca. ${Math.round(sek / 60)} min</p>
+      <p class="liten">${r.ovelser.length} øvelser · ca. ${Math.round(sek / 60)} min</p>
       ${r.beskrivelse ? `<p>${esc(r.beskrivelse)}</p>` : ''}
-      <ol class="okt-liste">${oks.map(e => `
+      ${r.merknad ? `<p class="tips">${esc(r.merknad)}</p>` : ''}
+      ${forTidlig ? `<p class="forsiktig">Gjort ${sist.dato === dagNokkel() ? 'i dag' : 'i går'}. Vent en dag før neste gang.</p>` : ''}
+      <ol class="okt-liste">${r.ovelser.map(p => { const e = byId[p.id]; return `
         <li>${minibilde(e)}
           <div class="navn">${esc(e.navn)}<br><span class="merke">${esc(KAT[e.kategori]?.navn)}</span></div>
-          <span class="sek">${e.sider ? `2 × ${e.varighet}s` : `${e.varighet}s`}</span>
-        </li>`).join('')}</ol>
+          <span class="sek">${tidTekst(e, p.runder)}</span>
+        </li>`; }).join('')}</ol>
       <button class="knapp primar stor" data-rutine="${esc(r.id)}">Start ${esc(r.navn)}</button>
     </div>`;
   }).join('') : '<p class="liten">Ingen rutiner lagt inn ennå.</p>';
@@ -226,18 +237,23 @@ function oppdaterLydKnapp() {
 let sp = null; // { steg, i, start, brukt, pause, telles, lagre, timer }
 let wakeLock = null;
 
-function byggSteg(ids) {
+function byggSteg(liste) {
   const steg = [];
-  for (const id of ids) {
-    const ex = byId[id];
+  for (const p of liste.map(punkt)) {
+    const ex = byId[p.id];
     if (!ex) continue;
     steg.push({ type: 'klar', ex, dur: KLAR_SEK });
-    if (ex.sider) {
-      steg.push({ type: 'jobb', ex, side: 'Venstre side', dur: ex.varighet });
-      steg.push({ type: 'bytt', ex, side: 'Bytt til høyre side', dur: BYTT_SEK });
-      steg.push({ type: 'jobb', ex, side: 'Høyre side', dur: ex.varighet });
-    } else {
-      steg.push({ type: 'jobb', ex, dur: ex.varighet });
+    for (let r = 0; r < p.runder; r++) {
+      const runde = p.runder > 1 ? `Runde ${r + 1} av ${p.runder}` : '';
+      const med = t => [runde, t].filter(Boolean).join(' · ');
+      if (r > 0) steg.push({ type: 'pause', ex, side: `Runde ${r + 1} starter snart`, dur: PAUSE_SEK });
+      if (ex.sider) {
+        steg.push({ type: 'jobb', ex, side: med('Venstre side'), dur: ex.varighet });
+        steg.push({ type: 'bytt', ex, side: 'Bytt til høyre side', dur: BYTT_SEK });
+        steg.push({ type: 'jobb', ex, side: med('Høyre side'), dur: ex.varighet });
+      } else {
+        steg.push({ type: 'jobb', ex, side: runde, dur: ex.varighet });
+      }
     }
   }
   return steg;
@@ -253,11 +269,12 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && sp && !wakeLock) holdSkjermPa(true);
 });
 
-function startSpiller(ids, lagre) {
-  const steg = byggSteg(ids);
+function startSpiller(liste, lagre, rutine = null) {
+  const ids = liste.map(p => punkt(p).id);
+  const steg = byggSteg(liste);
   if (!steg.length) return;
   pip(660, 0.05); // låser opp lyd på mobil (krever brukerklikk)
-  sp = { ids, steg, i: 0, start: performance.now(), brukt: 0, pause: false, telles: -1, lagre, timer: null };
+  sp = { ids, rutine, steg, i: 0, start: performance.now(), brukt: 0, pause: false, telles: -1, lagre, timer: null };
   $('#spiller').hidden = false;
   document.body.style.overflow = 'hidden';
   holdSkjermPa(true);
@@ -274,7 +291,7 @@ function gaaTil(i) {
   const spiller = $('#spiller');
   spiller.classList.toggle('klar', s.type !== 'jobb');
 
-  $('#fase').textContent = s.type === 'klar' ? 'Gjør deg klar' : s.type === 'bytt' ? 'Bytt side' : (KAT[ex.kategori]?.navn || '');
+  $('#fase').textContent = s.type === 'klar' ? 'Gjør deg klar' : s.type === 'bytt' ? 'Bytt side' : s.type === 'pause' ? 'Pause' : (KAT[ex.kategori]?.navn || '');
   $('#sp-navn').textContent = ex.navn;
   $('#sp-side').textContent = s.type === 'klar' ? (ex.sider ? 'Starter på venstre side' : '') : (s.side || '');
   const sti = illuSti(ex);
@@ -295,7 +312,8 @@ function gaaTil(i) {
 
   if (s.type === 'klar') si(`Neste: ${ex.navn}. ${ex.beskrivelse}`);
   else if (s.type === 'bytt') si('Bytt side');
-  else { pip(990, 0.25); if (ex.sider) si(s.side, false); }
+  else if (s.type === 'pause') si('Pause');
+  else { pip(990, 0.25); if (s.side) si(s.side, false); }
   tikk();
 }
 
@@ -358,14 +376,14 @@ function stoppSpiller() {
 }
 
 function fullfor() {
-  const { ids, steg, lagre } = sp;
+  const { ids, steg, lagre, rutine } = sp;
   const sek = steg.reduce((a, x) => a + x.dur, 0);
   stoppSpiller();
   pip(880, 0.15); setTimeout(() => pip(1175, 0.3), 180);
   si('Ferdig. Bra jobba!');
   if (lagre) {
     const h = historikk();
-    h.push({ dato: dagNokkel(), tid: Date.now(), ids, sek, full: true });
+    h.push({ dato: dagNokkel(), tid: Date.now(), ids, sek, full: true, ...(rutine ? { rutine } : {}) });
     lager.sett('historikk', h.slice(-500));
   }
   $('#ferdig-info').textContent = `${ids.length} ${ids.length === 1 ? 'øvelse' : 'øvelser'} · ${mmss(sek)} min`;
@@ -462,7 +480,7 @@ for (const m of MAAL) $(`#logg-${m.k}`).addEventListener('input', e => { $(`#log
 $('#logg-lagre').addEventListener('click', lagreLogg);
 $('#rutiner').addEventListener('click', e => {
   const r = RUTINER.find(x => x.id === e.target.closest('[data-rutine]')?.dataset.rutine);
-  if (r) startSpiller(r.ovelser, true);
+  if (r) startSpiller(r.ovelser, true, r.id);
 });
 $('#logg-last-ned').addEventListener('click', lastNed);
 $('#ferdig-logg').addEventListener('click', () => { $('#ferdig').hidden = true; byttVis('logg'); });

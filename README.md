@@ -43,10 +43,13 @@ Nederst i `exercises.js` ligger `window.RUTINER`. En rutine er et navn og en lis
   id: "min-rutine",
   navn: "Min rutine",
   beskrivelse: "Kort forklaring.",
-  kilde: "Hvor rutinen kommer fra",
-  ovelser: ["chin-tuck", "ball-bakhode", "magepust"]
+  ovelser: ["chin-tuck", { id: "ball-bakhode", runder: 2 }, "magepust"],
+  merknad: "Valgfritt råd som vises på rutinen.",
+  hvileDag: true               // valgfritt: varsler hvis rutinen ble gjort i går
 }
 ```
+
+Med `{ id, runder: 2 }` gjøres øvelsen to ganger med 20 sekunders pause imellom.
 
 Når du legger til en ny illustrasjon, legg også filnavnet inn i listen i `sw.js` og øk `CACHE`-versjonen (f.eks. `nakkerutine-v2`), så den blir tilgjengelig offline.
 

@@ -76,10 +76,11 @@ window.EXERCISES = [
     fokus: true,
     navn: "Hodeløft med haken inne",
     kategori: "styrke",
-    varighet: 45,
-    beskrivelse: "Ligg på ryggen. Gjør et haknikk, og løft så hodet bare 1–2 cm fra underlaget med haken fortsatt inne. Hold 5–10 sekunder, senk rolig. Gjenta.",
-    tips: "Neste steg etter haknikk liggende. Haken skal ikke skyte fram.",
-    utstyr: ["matte"]
+    varighet: 60,
+    beskrivelse: "Ligg på ryggen med bøyde knær. Gjør et lite haknikk, og løft så hodet 2–3 cm fra underlaget med haken fortsatt inne. Hold 6 sekunder, senk rolig. Gjenta.",
+    tips: "Det skal ikke kjennes bak i nakken eller bakhodet, og haken skal ikke skyte fram. Blir det for tungt: gjør bare haknikket uten å løfte hodet.",
+    utstyr: ["matte"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263206/posts/2177385684"
   },
   {
     id: "nakkerotasjon",
@@ -414,6 +415,158 @@ window.EXERCISES = [
     sider: true,
     beskrivelse: "Stå eller sitt. Strekk den ene armen opp og over hodet og len deg rolig til motsatt side. Pust dypt inn i siden av brystkassen som strekkes, så ribbeina utvider seg. 3–4 rolige pust.",
     tips: "Gir bevegelse mellom ribbeina og kan dempe stramhet som stråler rundt brystkassen."
+  },
+  {
+    id: "nakke-koaktivering-firefot",
+    fokus: true,
+    navn: "Nakkeløft på alle fire",
+    kategori: "styrke",
+    varighet: 60,
+    beskrivelse: "Stå på alle fire med en liten ball eller gjenstand på gulvet mellom hendene. Se ned på den, gjør et lite haknikk, og løft nakken til den er i linje med ryggen. Senk rolig og gjenta.",
+    tips: "Haken holdes lett inne hele veien – ikke kikk opp. Trener musklene foran og bak i nakken til å jobbe sammen.",
+    utstyr: ["matte","liten ball"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263205/posts/2177385669"
+  },
+  {
+    id: "trapezius-mageliggende",
+    navn: "Skulderbladløft på magen",
+    kategori: "styrke",
+    varighet: 60,
+    beskrivelse: "Ligg på magen med armene langs siden. Trekk skuldrene ørlite opp mot ørene, og løft dem så fra gulvet mens skulderbladene trekkes mot hverandre. Hold noen sekunder, slapp av og gjenta.",
+    tips: "Aktiverer nedre og midtre del av trapezius.",
+    utstyr: ["matte"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263205/posts/2177385671"
+  },
+  {
+    id: "serratus-vegg",
+    navn: "Skulderbladskyv mot vegg",
+    kategori: "styrke",
+    varighet: 60,
+    sider: true,
+    beskrivelse: "Legg hånden mot veggen i skulderhøyde med strak arm. Skyv deg bort fra veggen bare ved å føre skulderbladet fram, og la det gli tilbake.",
+    tips: "Kjenn med den andre hånden at brystmuskelen er avslappet hele tiden.",
+    utstyr: ["vegg"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263205/posts/2178074803"
+  },
+  {
+    id: "brystrygg-aktivering-stol",
+    navn: "Brystrygg-strekk stående",
+    kategori: "styrke",
+    varighet: 60,
+    beskrivelse: "Stå med bekkenet et par centimeter fra en stol eller et bord, så hoftene holdes i ro. Kryss armene over brystet. Rett deg opp og strekk bakover fra øvre del av ryggen, og tilbake.",
+    tips: "Bevegelsen skal komme fra brystryggen, ikke korsryggen eller nakken.",
+    utstyr: ["stol"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263205/posts/2177385676"
+  },
+  {
+    id: "serratus-firefot",
+    navn: "Skulderbladskyv på alle fire",
+    kategori: "styrke",
+    varighet: 60,
+    sider: true,
+    beskrivelse: "Stå på knærne med én hånd i gulvet under skulderen. Slapp av rundt skulderbladet, og skyv deg så bort fra gulvet med skulderbladet. Rolig opp og ned.",
+    tips: "Kjenn med den andre hånden at brystmuskelen er avslappet hele tiden.",
+    utstyr: ["matte"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263206/posts/2177385687"
+  },
+  {
+    id: "trapezius-stol",
+    navn: "Armløft med støtte på stol",
+    kategori: "styrke",
+    varighet: 60,
+    sider: true,
+    beskrivelse: "Stå i utfallsstilling og støtt deg med én hånd på en stol, overkroppen skrått framover. Løft den andre armen skrått opp og fram, og finn vinkelen der du kjenner det mellom skulderbladene. Hold noen sekunder, senk og gjenta.",
+    utstyr: ["stol"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263206/posts/2177385690"
+  },
+  {
+    id: "brystrygg-strikk",
+    idag: false,
+    navn: "Brystrygg-strekk med strikk",
+    kategori: "styrke",
+    varighet: 60,
+    beskrivelse: "Stå på en treningsstrikk og hold endene mot brystet, med bekkenet et par centimeter fra en stol eller et bord. Rett deg opp og strekk bakover fra øvre del av ryggen, og tilbake.",
+    tips: "Tyngre versjon av brystrygg-strekk stående.",
+    utstyr: ["stol","treningsstrikk"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263206/posts/2177385692"
+  },
+  {
+    id: "nakke-pinne",
+    idag: false,
+    navn: "Nakkemuskler med pinne",
+    kategori: "massasje",
+    varighet: 60,
+    sider: true,
+    beskrivelse: "Hold en pinne bak nakken med begge hender. Drei hodet mot siden du jobber med, og press pinnen mot musklene ved siden av nakkevirvlene. Beveg pinnen opp og ned og fra side til side.",
+    forsiktig: "Jobb på musklene, ikke på selve nakkevirvlene.",
+    utstyr: ["pinne/stokk"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263112/posts/2177385199"
+  },
+  {
+    id: "trapezius-pinne",
+    idag: false,
+    navn: "Øvre skulder med pinne i hjørne",
+    kategori: "massasje",
+    varighet: 60,
+    sider: true,
+    beskrivelse: "Sett pinnen skrått i et hjørne med et håndkle under. Len toppen av skulderen mot pinnen og rull rundt for å finne stramme punkter, med små masserende bevegelser. I et stramt punkt: hold pinnen i ro, øk trykket litt og bøy hodet bort.",
+    utstyr: ["pinne/stokk","håndkle"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263112/posts/2177385385"
+  },
+  {
+    id: "bryst-ball",
+    idag: false,
+    navn: "Brystmuskel med ball",
+    kategori: "massasje",
+    varighet: 60,
+    sider: true,
+    beskrivelse: "Legg en ball mot brystmuskelen og len deg mot en dørkarm eller vegg. Beveg kroppen mot ballen så den masserer muskelen, og beveg armen for å løsne aktivt.",
+    utstyr: ["ball","dørkarm/vegg"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263112/posts/2177385203"
+  },
+  {
+    id: "infraspinatus-ball",
+    idag: false,
+    navn: "Bak på skulderbladet med ball",
+    kategori: "massasje",
+    varighet: 60,
+    sider: true,
+    beskrivelse: "Legg ballen på skulderbladet, bak og under skulderen, og len deg mot veggen. Beveg kroppen for å massere, eller hold trykket og roter skulderen inn og ut.",
+    utstyr: ["ball","vegg"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263112/posts/2177385202"
+  },
+  {
+    id: "rhomboid-ball",
+    idag: false,
+    navn: "Mellom skulderbladene med ball",
+    kategori: "massasje",
+    varighet: 60,
+    sider: true,
+    beskrivelse: "Ligg på ryggen med ballen mellom skulderbladet og ryggraden. Er det veldig stramt, ligg i ro og pust. Ellers beveg armen i ulike retninger. Flytt ballen så du dekker hele området.",
+    utstyr: ["matte","ball"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263112/posts/2177385200"
+  },
+  {
+    id: "underarm-fleksor-pinne",
+    idag: false,
+    navn: "Underarm, underside, med pinne",
+    kategori: "massasje",
+    varighet: 45,
+    sider: true,
+    beskrivelse: "Sitt med underarmen på låret og håndflaten opp. Masser musklene på undersiden av underarmen med den flate siden av pinnen. En avrundet kant kan nå dypere.",
+    utstyr: ["pinne/stokk"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263112/posts/2177385205"
+  },
+  {
+    id: "underarm-ekstensor-pinne",
+    idag: false,
+    navn: "Underarm, overside, med pinne",
+    kategori: "massasje",
+    varighet: 45,
+    sider: true,
+    beskrivelse: "Sitt med underarmen på låret og håndflaten ned. Masser musklene på oversiden av underarmen med den flate siden av pinnen. En avrundet kant kan nå dypere.",
+    utstyr: ["pinne/stokk"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263112/posts/2177385207"
   }
 ];
 
@@ -447,6 +600,35 @@ window.RUTINER = [
     ovelser: [
       "brystrygg-skumrulle", "open-book", "traa-naala", "ribbeinspust-sidetoy",
       "scalener-toy", "lille-brystmuskel-toy", "chin-tuck", "magepust"
+    ]
+  },
+  {
+    id: "aktivering-1",
+    navn: "Aktivering 1",
+    beskrivelse: "Aktiverer dype nakkemuskler, skulderblad og brystrygg. To runder per øvelse med kort pause.",
+    ovelser: [
+      { id: "nakke-koaktivering-firefot", runder: 2 }, { id: "trapezius-mageliggende", runder: 2 },
+      { id: "serratus-vegg", runder: 2 }, { id: "brystrygg-aktivering-stol", runder: 2 }
+    ]
+  },
+  {
+    id: "aktivering-2",
+    navn: "Aktivering 2",
+    beskrivelse: "Videre fra Aktivering 1: dype nakkebøyere, skulderblad og brystrygg med litt mer belastning. To runder per øvelse.",
+    ovelser: [
+      { id: "hodeloft-liggende", runder: 2 }, { id: "serratus-firefot", runder: 2 },
+      { id: "trapezius-stol", runder: 2 }, { id: "brystrygg-strikk", runder: 2 }
+    ]
+  },
+  {
+    id: "spenningspunkter",
+    navn: "Spenningspunkter",
+    hvileDag: true,
+    beskrivelse: "Selvmassasje med pinne og ball for nakke, skuldre, bryst og underarmer.",
+    merknad: "Prøv alle punktene først, og jobb deretter mest med de strammeste i 3–4 uker. Bruk gjerne 2–3 minutter på et stramt punkt (trykk pause). Ikke to dager på rad, og musklene kan være ømme en dag eller to.",
+    ovelser: [
+      "nakke-pinne", "trapezius-pinne", "bryst-ball", "infraspinatus-ball",
+      "rhomboid-ball", "underarm-fleksor-pinne", "underarm-ekstensor-pinne"
     ]
   }
 ];
