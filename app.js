@@ -119,6 +119,32 @@ function minibilde(ex) {
     : `<span class="minibilde tom">${esc(KAT[ex.kategori]?.kort ?? '')}</span>`;
 }
 
+// ---------- Spotify ----------
+// Åpner en spilleliste i Spotify-appen. Trykk play der, og gå tilbake hit.
+const STANDARD_LISTE = 'https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO'; // Peaceful Piano
+const mobil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+function spotifyLenke() {
+  const url = lager.hent('spotify', STANDARD_LISTE);
+  const m = url.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist)\/([A-Za-z0-9]+)/);
+  // På mobil åpner spotify:-lenken appen direkte
+  return mobil && m ? `spotify:${m[1]}:${m[2]}` : url;
+}
+function visSpotify() {
+  $('#spotify').href = spotifyLenke();
+  const egen = lager.hent('spotify', STANDARD_LISTE) !== STANDARD_LISTE;
+  $('#spotify-navn').textContent = egen ? 'Din egen spilleliste' : 'Peaceful Piano. Trykk play i Spotify og gå tilbake hit.';
+}
+function endreSpotify() {
+  const naa = lager.hent('spotify', STANDARD_LISTE);
+  const svar = prompt('Lim inn lenken til en Spotify-spilleliste (i Spotify: ··· → Del → Kopier lenke).\nLa feltet stå tomt for å gå tilbake til Peaceful Piano.', naa === STANDARD_LISTE ? '' : naa);
+  if (svar === null) return;
+  const v = svar.trim();
+  if (!v) lager.sett('spotify', STANDARD_LISTE);
+  else if (/^https:\/\/open\.spotify\.com\//.test(v)) lager.sett('spotify', v.split('?')[0]);
+  else { alert('Det ser ikke ut som en Spotify-lenke. Den skal starte med https://open.spotify.com/'); return; }
+  visSpotify();
+}
+
 function visIdag() {
   const plan = dagensPlan();
   const oks = plan.ids.map(id => byId[id]);
@@ -548,6 +574,7 @@ $('#logg-last-ned').addEventListener('click', lastNed);
 $('#ferdig-logg').addEventListener('click', () => { $('#ferdig').hidden = true; byttVis('logg'); });
 document.querySelectorAll('.faner button').forEach(b => b.addEventListener('click', () => byttVis(b.dataset.vis)));
 $('#ny-okt').addEventListener('click', () => { dagensPlan(true); visIdag(); });
+$('#spotify-endre').addEventListener('click', endreSpotify);
 $('#start').addEventListener('click', () => startSpiller(dagensPlan().ids, true));
 $('#filtre').addEventListener('click', e => { const k = e.target.closest('button')?.dataset.kat; if (k) { filter = k; visBibliotek(); } });
 $('#sok').addEventListener('input', visBibliotek);
@@ -572,6 +599,7 @@ document.addEventListener('keydown', e => {
 
 oppdaterLydKnapp();
 oppdaterMusikkKnapp();
+visSpotify();
 visIdag();
 
 // Offline-støtte kun på publisert side (https), så lokal testing alltid viser nyeste filer

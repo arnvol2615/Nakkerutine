@@ -173,3 +173,8 @@ textarea {
 
 #musikk { font-size: 1.3rem; }
 #musikk.av { opacity: .35; }
+
+.musikkrad { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+.musikkrad .knapp { flex: 1; text-align: center; text-decoration: none; color: var(--tekst); padding: 11px 14px; }
+.lenkeknapp { background: none; border: 0; color: var(--aksent); font-size: .85rem; padding: 8px 4px; text-decoration: underline; }
+#spotify-navn { text-align: center; margin-top: 6px; }
