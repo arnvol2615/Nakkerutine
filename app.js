@@ -732,6 +732,16 @@ visIdag();
 
 // Offline-støtte kun på publisert side (https), så lokal testing alltid viser nyeste filer
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  const hadde = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+    .then(r => r.update())
+    .catch(() => {});
+  // Når en ny versjon tar over: last siden på nytt én gang, så alle filer er fra samme versjon
+  let lastetPaNytt = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadde || lastetPaNytt || sp || med) return;
+    lastetPaNytt = true;
+    location.reload();
+  });
 }
 })();

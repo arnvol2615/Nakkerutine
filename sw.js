@@ -1,6 +1,7 @@
-// Gjør appen tilgjengelig offline. Viser lagret versjon med en gang
-// og henter ny versjon i bakgrunnen (vises ved neste åpning).
-const CACHE = 'nakkerutine-v12';
+// Gjør appen tilgjengelig offline.
+// Nett først: når du er på nett hentes alltid nyeste versjon av alle filer
+// (så gamle og nye filer aldri blandes). Uten nett brukes lagret kopi.
+const CACHE = 'nakkerutine-v13';
 const FILER = [
   './', 'index.html', 'style.css', 'app.js', 'exercises.js', 'meditasjon.js', 'manifest.webmanifest', 'icon.svg',
   'illustrasjoner/hoderulling-blokk.svg', 'illustrasjoner/chin-tuck.svg',
@@ -9,7 +10,12 @@ const FILER = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILER)).then(() => self.skipWaiting()));
+  // cache: 'reload' hopper over nettleserens egen mellomlagring, så alle filer er fra samme versjon
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => c.addAll(FILER.map(f => new Request(f, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', e => {
@@ -23,13 +29,14 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  e.respondWith(
-    caches.open(CACHE).then(async cache => {
-      const lagret = await cache.match(e.request);
-      const nett = fetch(e.request)
-        .then(svar => { if (svar.ok) cache.put(e.request, svar.clone()); return svar; })
-        .catch(() => lagret);
-      return lagret || nett;
-    })
-  );
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      const svar = await fetch(e.request, { cache: 'no-cache' });
+      if (svar.ok) cache.put(e.request, svar.clone());
+      return svar;
+    } catch {
+      return (await cache.match(e.request)) || (await cache.match('index.html')) || Response.error();
+    }
+  })());
 });
