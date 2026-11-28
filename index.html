@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nakkerutine</title>
+<meta name="theme-color" content="#0F6E56">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topp">
+  <h1>Nakkerutine</h1>
+  <nav class="faner" role="tablist">
+    <button role="tab" data-vis="idag" aria-selected="true">I dag</button>
+    <button role="tab" data-vis="ovelser" aria-selected="false">Øvelser</button>
+  </nav>
+</header>
+
+<main>
+  <section id="vis-idag" class="vis">
+    <div class="kort okt">
+      <div class="okt-hode">
+        <div>
+          <p class="liten" id="dato"></p>
+          <h2>Dagens økt</h2>
+          <p class="liten" id="okt-info"></p>
+        </div>
+        <button class="knapp sekundar" id="ny-okt" title="Lag et nytt forslag for i dag">Nytt forslag</button>
+      </div>
+      <ol class="okt-liste" id="okt-liste"></ol>
+      <button class="knapp primar stor" id="start">Start økten</button>
+    </div>
+    <div class="kort statistikk">
+      <h3>Siste 7 dager</h3>
+      <div class="uke" id="uke"></div>
+    </div>
+  </section>
+
+  <section id="vis-ovelser" class="vis" hidden>
+    <input type="search" id="sok" placeholder="Søk i øvelser" aria-label="Søk i øvelser">
+    <div class="filtre" id="filtre"></div>
+    <div id="bibliotek"></div>
+  </section>
+</main>
+
+<section id="spiller" class="spiller" hidden aria-live="polite">
+  <div class="spiller-topp">
+    <button class="ikon" id="avslutt" aria-label="Avslutt økten">✕</button>
+    <div class="framdrift"><div id="framdrift-total"></div></div>
+    <span class="liten" id="teller"></span>
+    <button class="ikon" id="lyd" aria-label="Opplesning av/på"></button>
+  </div>
+  <div class="spiller-innhold">
+    <p class="fase" id="fase"></p>
+    <h2 id="sp-navn"></h2>
+    <p class="side" id="sp-side"></p>
+    <div class="illustrasjon" id="sp-illu"></div>
+    <div class="tid" id="sp-tid">0:00</div>
+    <div class="framdrift tynn"><div id="framdrift-steg"></div></div>
+    <p class="beskrivelse" id="sp-beskr"></p>
+    <p class="tips" id="sp-tips"></p>
+    <p class="forsiktig" id="sp-forsiktig"></p>
+  </div>
+  <div class="kontroller">
+    <button class="ikon stor" id="forrige" aria-label="Forrige">⏮</button>
+    <button class="ikon stor hoved" id="pause" aria-label="Pause">❚❚</button>
+    <button class="ikon stor" id="neste" aria-label="Neste">⏭</button>
+  </div>
+  <p class="liten neste-ovelse" id="sp-neste"></p>
+</section>
+
+<section id="ferdig" class="spiller ferdig" hidden>
+  <div class="spiller-innhold">
+    <p class="fase">Ferdig</p>
+    <h2>Bra jobba!</h2>
+    <p id="ferdig-info"></p>
+    <button class="knapp primar stor" id="ferdig-ok">Tilbake</button>
+  </div>
+</section>
+
+<script src="exercises.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

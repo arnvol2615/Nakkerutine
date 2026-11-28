@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 20 280 240" role="img" aria-label="Forfra: hodet bøyes rolig til siden, øret mot skulderen">
+<style>
+@keyframes tilt { 0%,12%{transform:rotate(0)} 40%,75%{transform:rotate(28deg)} 95%,100%{transform:rotate(0)} }
+#head { transform-box: view-box; transform-origin: 200px 160px; }
+@media (prefers-reduced-motion: no-preference) { #head { animation: tilt 5s ease-in-out infinite; } }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path d="M90 270 Q92 180 140 172 L260 172 Q308 180 310 270 Z" fill="#E3B48F" stroke="#8A5A3C"/>
+<line x1="110" y1="232" x2="110" y2="256" stroke="#D85A30" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M252 60 A90 90 0 0 1 292 120" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<g id="head">
+<rect x="186" y="128" width="28" height="50" rx="8" fill="#E3B48F" stroke="#8A5A3C"/>
+<ellipse cx="161" cy="100" rx="7" ry="11" fill="#D9A47C" stroke="#8A5A3C"/>
+<ellipse cx="239" cy="100" rx="7" ry="11" fill="#D9A47C" stroke="#8A5A3C"/>
+<ellipse cx="200" cy="96" rx="38" ry="44" fill="#E3B48F" stroke="#8A5A3C"/>
+<path d="M162 90 Q164 50 200 52 Q236 50 238 90 Q226 70 200 70 Q174 70 162 90Z" fill="#6B4428"/>
+<circle cx="186" cy="98" r="2.8" fill="#444441"/>
+<circle cx="214" cy="98" r="2.8" fill="#444441"/>
+<path d="M200 102 L196 114 L204 114" fill="none" stroke="#8A5A3C" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="192" y1="124" x2="208" y2="124" stroke="#8A5A3C" stroke-width="1.5" stroke-linecap="round"/>
+</g>
+</svg>

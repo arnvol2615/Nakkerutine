@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 20 240 220" role="img" aria-label="Hodet står i ro mens blikket flyttes helt til venstre og helt til høyre">
+<style>
+@keyframes look { 0%,10%{transform:translateX(0)} 25%,40%{transform:translateX(-11px)} 55%,60%{transform:translateX(0)} 75%,90%{transform:translateX(11px)} 100%{transform:translateX(0)} }
+@media (prefers-reduced-motion: no-preference) { .pupil { animation: look 4s ease-in-out infinite; } }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path d="M110 240 Q112 196 150 190 L250 190 Q288 196 290 240 Z" fill="#E3B48F" stroke="#8A5A3C"/>
+<rect x="184" y="160" width="32" height="40" rx="8" fill="#E3B48F" stroke="#8A5A3C"/>
+<ellipse cx="200" cy="110" rx="62" ry="70" fill="#E3B48F" stroke="#8A5A3C"/>
+<path d="M138 100 Q140 38 200 40 Q260 38 262 100 Q246 66 200 66 Q154 66 138 100Z" fill="#6B4428"/>
+<ellipse cx="176" cy="108" rx="18" ry="11" fill="#FFFFFF" stroke="#8A5A3C"/>
+<ellipse cx="224" cy="108" rx="18" ry="11" fill="#FFFFFF" stroke="#8A5A3C"/>
+<circle class="pupil" cx="176" cy="108" r="6" fill="#444441"/>
+<circle class="pupil" cx="224" cy="108" r="6" fill="#444441"/>
+<path d="M200 116 L194 136 L206 136" fill="none" stroke="#8A5A3C" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="188" y1="154" x2="212" y2="154" stroke="#8A5A3C" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="170" y1="30" x2="110" y2="30" stroke="#D85A30" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="230" y1="30" x2="290" y2="30" stroke="#D85A30" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>

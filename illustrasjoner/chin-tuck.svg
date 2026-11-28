@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 20 260 240" role="img" aria-label="Sett fra siden: hodet trekkes rett bakover og tilbake">
+<style>
+@keyframes tuck { 0%,15%{transform:translateX(0)} 40%,65%{transform:translateX(-16px)} 90%,100%{transform:translateX(0)} }
+@media (prefers-reduced-motion: no-preference) { #head { animation: tuck 4s ease-in-out infinite; } }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="140" y="150" width="96" height="120" rx="34" fill="#E3B48F" stroke="#8A5A3C"/>
+<rect x="176" y="112" width="30" height="50" rx="8" fill="#E3B48F" stroke="#8A5A3C"/>
+<circle cx="200" cy="95" r="36" fill="none" stroke="#D85A30" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>
+<line x1="240" y1="42" x2="186" y2="42" stroke="#D85A30" stroke-width="1.5" marker-end="url(#a)"/>
+<g id="head">
+<circle cx="200" cy="95" r="36" fill="#E3B48F" stroke="#8A5A3C"/>
+<path d="M164 98 A36 36 0 0 1 226 64 Q200 66 192 80 Q180 92 164 98Z" fill="#6B4428"/>
+<ellipse cx="192" cy="100" rx="6" ry="9" fill="#D9A47C" stroke="#8A5A3C"/>
+<circle cx="222" cy="90" r="2.8" fill="#444441"/>
+<path d="M234 88 L242 104 L234 107" fill="#E3B48F" stroke="#8A5A3C" stroke-linejoin="round"/>
+<line x1="226" y1="116" x2="234" y2="116" stroke="#8A5A3C" stroke-width="1.5" stroke-linecap="round"/>
+</g>
+</svg>
