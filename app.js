@@ -141,7 +141,7 @@ function visRutiner() {
     const sek = oks.reduce((s, e) => s + ovelseSek(e), 0);
     return `<div class="kort okt">
       <h2>${esc(r.navn)}</h2>
-      <p class="liten">${oks.length} øvelser · ca. ${Math.round(sek / 60)} min${r.kilde ? ' · ' + esc(r.kilde) : ''}</p>
+      <p class="liten">${oks.length} øvelser · ca. ${Math.round(sek / 60)} min</p>
       ${r.beskrivelse ? `<p>${esc(r.beskrivelse)}</p>` : ''}
       <ol class="okt-liste">${oks.map(e => `
         <li>${minibilde(e)}

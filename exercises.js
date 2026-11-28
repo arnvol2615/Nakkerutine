@@ -421,7 +421,7 @@ window.EXERCISES = [
 window.RUTINER = [
   {
     id: "mobility-1",
-    navn: "Mobility workout 1",
+    navn: "Mobilitet 1",
     beskrivelse: "Nakke, øvre nakke og nerveglidning for armene.",
     kilde: "Movement World – Neck and upper body nerve release",
     ovelser: [
@@ -431,7 +431,7 @@ window.RUTINER = [
   },
   {
     id: "mobility-2",
-    navn: "Mobility workout 2",
+    navn: "Mobilitet 2",
     beskrivelse: "Skulder, bryst og underarmer, avsluttet med nerveglidning.",
     kilde: "Movement World – Neck and upper body nerve release",
     ovelser: [
