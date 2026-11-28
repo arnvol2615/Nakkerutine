@@ -121,7 +121,7 @@ function minibilde(ex) {
 
 // ---------- Spotify ----------
 // Åpner en spilleliste i Spotify-appen. Trykk play der, og gå tilbake hit.
-const STANDARD_LISTE = 'https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO'; // Peaceful Piano
+const STANDARD_LISTE = 'https://open.spotify.com/artist/6GUg2fRLklsnSJsG3PrTt0'; // Secret Garden
 const mobil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 function spotifyLenke() {
   const url = lager.hent('spotify', STANDARD_LISTE);
@@ -132,11 +132,11 @@ function spotifyLenke() {
 function visSpotify() {
   $('#spotify').href = spotifyLenke();
   const egen = lager.hent('spotify', STANDARD_LISTE) !== STANDARD_LISTE;
-  $('#spotify-navn').textContent = egen ? 'Din egen spilleliste' : 'Peaceful Piano. Trykk play i Spotify og gå tilbake hit.';
+  $('#spotify-navn').textContent = egen ? 'Din egen spilleliste' : 'Secret Garden. Trykk på tilfeldig avspilling (shuffle) i Spotify og gå tilbake hit.';
 }
 function endreSpotify() {
   const naa = lager.hent('spotify', STANDARD_LISTE);
-  const svar = prompt('Lim inn lenken til en Spotify-spilleliste (i Spotify: ··· → Del → Kopier lenke).\nLa feltet stå tomt for å gå tilbake til Peaceful Piano.', naa === STANDARD_LISTE ? '' : naa);
+  const svar = prompt('Lim inn lenken til en Spotify-spilleliste eller artist (i Spotify: ··· → Del → Kopier lenke).\nLa feltet stå tomt for å gå tilbake til Secret Garden.', naa === STANDARD_LISTE ? '' : naa);
   if (svar === null) return;
   const v = svar.trim();
   if (!v) lager.sett('spotify', STANDARD_LISTE);
