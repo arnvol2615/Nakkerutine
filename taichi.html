@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D-test: Repulse Monkey – Nakkerutine</title>
+<meta name="theme-color" content="#0F6E56">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+  #scene { width: 100%; aspect-ratio: 4 / 5; max-height: 72vh; display: block; border-radius: 14px; background: #EDEBE4; touch-action: none; }
+  @media (prefers-color-scheme: dark) { #scene { background: #2A2A28; } }
+  .knapper { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .knapper .knapp[aria-pressed="true"] { background: var(--aksent); color: #fff; border-color: var(--aksent); }
+  .tilbake { color: var(--aksent); text-decoration: none; font-size: .9rem; }
+  .fase-tekst { min-height: 1.5em; text-align: center; font-weight: 600; color: var(--aksent-tekst); margin: 10px 0 0; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="topp">
+  <a class="tilbake" href="./">← Tilbake til Nakkerutine</a>
+  <h1 style="margin-top:6px">Repulse Monkey <span class="merke eks">3D-test</span></h1>
+</header>
+<main>
+  <div class="kort">
+    <canvas id="scene" aria-label="3D-figur som gjør tai chi-bevegelsen Repulse Monkey"></canvas>
+    <p class="fase-tekst" id="fase"></p>
+    <div class="knapper">
+      <button class="knapp" data-kamera="skraa" aria-pressed="true">Skrått</button>
+      <button class="knapp" data-kamera="side">Fra siden</button>
+      <button class="knapp" data-kamera="forfra">Forfra</button>
+      <button class="knapp" id="fart">Fart 1×</button>
+      <button class="knapp" id="pause">Pause</button>
+    </div>
+    <p class="liten" style="margin-top:12px">Dra for å rotere, knip eller rull for å zoome.</p>
+    <p>Gå bakover med rolige steg. For hvert steg skyver den bakre hånden fram forbi øret, mens den fremre hånden trekkes tilbake til hoften og sirkler bak og opp. Hodet holder høyden hele tiden.</p>
+  </div>
+</main>
+<script type="module" src="taichi.js"></script>
+</body>
+</html>
