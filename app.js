@@ -200,6 +200,7 @@ function visBibliotek() {
 // ---------- Lyd og tale ----------
 let lydPa = lager.hent('lyd', true);
 let audio;
+try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch {}
 function pip(frekvens = 880, lengde = 0.12) {
   if (!lydPa) return;
   try {
@@ -228,6 +229,65 @@ function si(tekst, avbryt = true) {
   u.rate = 1;
   speechSynthesis.speak(u);
 }
+// ---------- Bakgrunnslyd ----------
+// Et rolig, generert lydteppe (ingen lydfiler, ingen rettigheter). Akkordene skifter sakte.
+const AKKORDER = [
+  [130.81, 196.00, 246.94, 329.63], // Cmaj7
+  [110.00, 164.81, 196.00, 246.94], // Am7
+  [87.31, 130.81, 164.81, 220.00],  // Fmaj7
+  [98.00, 146.83, 196.00, 246.94],  // G
+];
+let musikkPa = lager.hent('musikk', false);
+let teppe = null;
+function startTeppe() {
+  if (teppe) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume?.();
+    const t = audio.currentTime;
+    const hoved = audio.createGain();
+    hoved.gain.setValueAtTime(0.0001, t);
+    hoved.gain.exponentialRampToValueAtTime(0.05, t + 4);
+    const filter = audio.createBiquadFilter();
+    filter.type = 'lowpass'; filter.frequency.value = 900;
+    filter.connect(hoved).connect(audio.destination);
+    // langsom "pust" i volumet
+    const lfo = audio.createOscillator(), lfoG = audio.createGain();
+    lfo.frequency.value = 0.08; lfoG.gain.value = 0.012;
+    lfo.connect(lfoG).connect(hoved.gain); lfo.start();
+    const stemmer = AKKORDER[0].flatMap((f, i) => [-3, 3].map(detune => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = i === 0 ? 'triangle' : 'sine';
+      o.frequency.value = f; o.detune.value = detune;
+      g.gain.value = i === 0 ? 0.35 : 0.22;
+      o.connect(g).connect(filter); o.start();
+      return { o, i };
+    }));
+    let nr = 0;
+    const bytt = () => {
+      nr = (nr + 1) % AKKORDER.length;
+      const tt = audio.currentTime;
+      stemmer.forEach(({ o, i }) => o.frequency.setTargetAtTime(AKKORDER[nr][i], tt, 1.5));
+    };
+    teppe = { hoved, lfo, stemmer, intervall: setInterval(bytt, 9000) };
+  } catch { teppe = null; }
+}
+function stoppTeppe() {
+  if (!teppe) return;
+  const { hoved, lfo, stemmer, intervall } = teppe;
+  teppe = null;
+  clearInterval(intervall);
+  const t = audio.currentTime;
+  hoved.gain.cancelScheduledValues(t);
+  hoved.gain.setValueAtTime(Math.max(hoved.gain.value, 0.0001), t);
+  hoved.gain.exponentialRampToValueAtTime(0.0001, t + 2);
+  setTimeout(() => { stemmer.forEach(({ o }) => o.stop()); lfo.stop(); }, 2200);
+}
+function oppdaterMusikkKnapp() {
+  $('#musikk').classList.toggle('av', !musikkPa);
+  $('#musikk').setAttribute('aria-pressed', String(musikkPa));
+}
+
 function oppdaterLydKnapp() {
   $('#lyd').textContent = lydPa ? '🔊' : '🔇';
   $('#lyd').setAttribute('aria-pressed', String(lydPa));
@@ -278,6 +338,7 @@ function startSpiller(liste, lagre, rutine = null) {
   $('#spiller').hidden = false;
   document.body.style.overflow = 'hidden';
   holdSkjermPa(true);
+  if (musikkPa) startTeppe();
   gaaTil(0);
   sp.timer = setInterval(tikk, 200);
 }
@@ -369,6 +430,7 @@ function stoppSpiller() {
   clearInterval(sp.timer);
   window.speechSynthesis?.cancel();
   holdSkjermPa(false);
+  stoppTeppe();
   sp = null;
   $('#spiller').hidden = true;
   $('#pause').textContent = '❚❚';
@@ -494,6 +556,10 @@ $('#pause').addEventListener('click', () => settPause(!sp?.pause));
 $('#neste').addEventListener('click', () => hoppOvelse(1));
 $('#forrige').addEventListener('click', () => hoppOvelse(-1));
 $('#avslutt').addEventListener('click', () => { if (confirm('Avslutte økten?')) stoppSpiller(); });
+$('#musikk').addEventListener('click', () => {
+  musikkPa = !musikkPa; lager.sett('musikk', musikkPa); oppdaterMusikkKnapp();
+  if (musikkPa && sp) startTeppe(); else stoppTeppe();
+});
 $('#lyd').addEventListener('click', () => { lydPa = !lydPa; lager.sett('lyd', lydPa); oppdaterLydKnapp(); if (!lydPa) window.speechSynthesis?.cancel(); });
 $('#ferdig-ok').addEventListener('click', () => { $('#ferdig').hidden = true; });
 document.addEventListener('keydown', e => {
@@ -505,6 +571,7 @@ document.addEventListener('keydown', e => {
 });
 
 oppdaterLydKnapp();
+oppdaterMusikkKnapp();
 visIdag();
 
 // Offline-støtte kun på publisert side (https), så lokal testing alltid viser nyeste filer

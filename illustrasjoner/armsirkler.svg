@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 600 275" role="img" aria-label="Stående med strake armer rett ut til siden, hendene lager små sirkler">
+<style>
+@keyframes armH { 0%{transform:rotate(-7deg)} 25%{transform:rotate(0)} 50%{transform:rotate(7deg)} 75%{transform:rotate(0)} 100%{transform:rotate(-7deg)} }
+@keyframes armV { 0%{transform:rotate(7deg)} 25%{transform:rotate(0)} 50%{transform:rotate(-7deg)} 75%{transform:rotate(0)} 100%{transform:rotate(7deg)} }
+@keyframes dybde { 0%,50%,100%{transform:scale(1)} 25%{transform:scale(1.2)} 75%{transform:scale(.82)} }
+#armH { transform-box: view-box; transform-origin: 390px 124px; }
+#armV { transform-box: view-box; transform-origin: 290px 124px; }
+.haand { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  #armH { animation: armH 2.4s linear infinite; }
+  #armV { animation: armV 2.4s linear infinite; }
+  .haand { animation: dybde 2.4s linear infinite; }
+}
+</style>
+<defs><marker id="pil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="40" y="284" width="600" height="6" rx="3" fill="#888780"/>
+<line x1="322" y1="222" x2="314" y2="280" stroke="#3C3489" stroke-width="24" stroke-linecap="round"/>
+<line x1="358" y1="222" x2="366" y2="280" stroke="#3C3489" stroke-width="24" stroke-linecap="round"/>
+<ellipse cx="98" cy="124" rx="12" ry="26" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#pil)"/>
+<ellipse cx="582" cy="124" rx="12" ry="26" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#pil)"/>
+<g id="armV">
+<line x1="292" y1="124" x2="104" y2="124" stroke="#8A5A3C" stroke-width="22" stroke-linecap="round"/>
+<line x1="292" y1="124" x2="104" y2="124" stroke="#E3B48F" stroke-width="20" stroke-linecap="round"/>
+<circle class="haand" cx="98" cy="124" r="12" fill="#E3B48F" stroke="#8A5A3C"/>
+</g>
+<g id="armH">
+<line x1="388" y1="124" x2="576" y2="124" stroke="#8A5A3C" stroke-width="22" stroke-linecap="round"/>
+<line x1="388" y1="124" x2="576" y2="124" stroke="#E3B48F" stroke-width="20" stroke-linecap="round"/>
+<circle class="haand" cx="582" cy="124" r="12" fill="#E3B48F" stroke="#8A5A3C"/>
+</g>
+<path d="M298 232 Q290 140 312 116 L368 116 Q390 140 382 232 Z" fill="#E3B48F" stroke="#8A5A3C"/>
+<rect x="328" y="88" width="24" height="34" rx="8" fill="#E3B48F" stroke="#8A5A3C"/>
+<ellipse cx="340" cy="66" rx="28" ry="32" fill="#E3B48F" stroke="#8A5A3C"/>
+<path d="M312 60 Q314 32 340 34 Q366 32 368 60 Q358 46 340 46 Q322 46 312 60Z" fill="#6B4428"/>
+<circle cx="330" cy="68" r="2.4" fill="#444441"/>
+<circle cx="350" cy="68" r="2.4" fill="#444441"/>
+<path d="M340 72 L337 80 L343 80" fill="none" stroke="#8A5A3C" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="334" y1="88" x2="346" y2="88" stroke="#8A5A3C" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="304" y1="104" x2="304" y2="94" stroke="#D85A30" stroke-width="1.5" marker-start="url(#pil)"/>
+<line x1="376" y1="104" x2="376" y2="94" stroke="#D85A30" stroke-width="1.5" marker-start="url(#pil)"/>
+</svg>

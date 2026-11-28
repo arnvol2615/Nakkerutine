@@ -576,7 +576,8 @@ window.EXERCISES = [
     varighet: 60,
     beskrivelse: "Strekk armene rett ut til siden i skulderhøyde. Lag rolige sirkler med strake armer. Bytt retning halvveis. Kan gjøres stående, eller liggende på magen med armene løftet litt fra gulvet.",
     tips: "Hold skuldrene nede, vekk fra ørene. Liggende: pannen på et håndkle og blikket ned, så nakken er i ro.",
-    utstyr: ["matte (liggende)"]
+    utstyr: ["matte (liggende)"],
+    illustrasjon: "armsirkler.svg"
   }
 ];
 
