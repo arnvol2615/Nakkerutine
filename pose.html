@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lag animasjon – Nakkerutine</title>
+<meta name="theme-color" content="#0F6E56">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+  .pose-rad { display: grid; gap: 12px; }
+  @media (min-width: 640px) { .pose-rad { grid-template-columns: 1fr 1fr; } }
+  .pose-rad video, .pose-rad canvas {
+    width: 100%; aspect-ratio: 3 / 4; object-fit: contain; border-radius: 12px;
+    background: var(--aksent-lys); display: block;
+  }
+  .pose-rad video { background: #000; }
+  .status { min-height: 1.4em; margin: 10px 0 4px; }
+  .valg { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 12px 0; }
+  .valg input[type=text] { flex: 1; min-width: 160px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--linje); background: var(--bg); color: var(--tekst); font: inherit; }
+  .filknapp input { display: none; }
+  .filknapp { display: block; text-align: center; cursor: pointer; }
+  .tilbake { color: var(--aksent); text-decoration: none; font-size: .9rem; }
+</style>
+</head>
+<body>
+<header class="topp">
+  <a class="tilbake" href="./">← Tilbake til Nakkerutine</a>
+  <h1 style="margin-top:6px">Lag animasjon fra video <span class="merke eks">test</span></h1>
+</header>
+<main>
+  <div class="kort">
+    <p>Film deg selv mens du gjør en øvelse (10–30 sekunder), og velg videoen her. Kroppsgjenkjenningen (MediaPipe Pose fra Google) kjører i nettleseren. Videoen sendes ingen steder og lagres ikke.</p>
+    <p class="tips">Best resultat: mobilen stødig, hele kroppen i bildet, godt lys og rolig bakgrunn. Stående og sittende øvelser forfra eller fra siden fungerer best.</p>
+    <label class="knapp primar stor filknapp">Velg video
+      <input type="file" id="fil" accept="video/*">
+    </label>
+    <div class="framdrift tynn" style="max-width:none;margin:12px 0 0"><div id="framdrift"></div></div>
+    <p class="liten status" id="status"></p>
+  </div>
+
+  <div class="kort" id="resultat" hidden>
+    <div class="pose-rad">
+      <video id="video" muted playsinline controls preload="auto"></video>
+      <canvas id="figur" aria-label="Animert strekfigur av bevegelsen"></canvas>
+    </div>
+    <div class="valg">
+      <label><input type="checkbox" id="speil"> Speilvend</label>
+      <label>Fart
+        <select id="fart"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select>
+      </label>
+    </div>
+    <div class="valg">
+      <input type="text" id="navn" placeholder="Navn på øvelsen, f.eks. armsirkler" aria-label="Navn på øvelsen">
+      <button class="knapp" id="last-ned">Last ned animasjon</button>
+    </div>
+    <p class="liten">Send filen til Claude, så kobles den til en øvelse i appen.</p>
+  </div>
+</main>
+<script src="pose-figur.js"></script>
+<script type="module" src="pose.js"></script>
+</body>
+</html>
