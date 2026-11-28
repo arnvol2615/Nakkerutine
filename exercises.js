@@ -663,6 +663,16 @@ window.EXERCISES = [
     varighet: 45,
     beskrivelse: "Legg fingertuppene på skuldrene. Lag store, rolige sirkler med albuene: fram og sammen foran brystet, opp, ut til siden og ned bak. Bytt retning halvveis.",
     tips: "Gjør sirklene så store du kan uten smerte, og kjenn at skulderbladene beveger seg. Hold nakken avslappet og blikket rett fram."
+  },
+  {
+    id: "wild-geese",
+    stilling: "staende",
+    navn: "Wild geese flying south",
+    kategori: "bevegelighet",
+    varighet: 30,
+    sider: true,
+    beskrivelse: "Ta et rolig utfallssteg fram. Bøy overkroppen framover med lang rygg mens armene sveiper ut og bakover som vinger. Rett deg rolig opp, før armene fram igjen, og gjenta i jevn rytme med pusten.",
+    tips: "Pust ut når du bøyer deg fram, inn når du retter deg opp. La nakken følge ryggen, ikke kikk opp."
   }
 ];
 
