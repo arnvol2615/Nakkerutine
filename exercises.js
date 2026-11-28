@@ -4,6 +4,7 @@
 //   id            unik, kun små bokstaver/tall/bindestrek
 //   navn          vises i appen
 //   kategori      losne | bevegelighet | oyne | nerveglidning | styrke | toying | pust
+//   stilling      staende | sittende | alle-fire | mage | side | rygg (dagens økt sorteres etter dette)
 //   varighet      sekunder (per side hvis sider: true)
 //   sider         true = gjøres på venstre og høyre side
 //   beskrivelse   kort forklaring (leses også opp)
@@ -19,6 +20,7 @@
 window.EXERCISES = [
   {
     id: "hoderulling-blokk",
+    stilling: "mage",
     fokus: true,
     navn: "Hoderulling på blokk",
     kategori: "losne",
@@ -31,6 +33,7 @@ window.EXERCISES = [
   },
   {
     id: "ball-bakhode",
+    stilling: "rygg",
     fokus: true,
     navn: "Ball under bakhodet",
     kategori: "losne",
@@ -42,6 +45,7 @@ window.EXERCISES = [
   },
   {
     id: "rotasjon-hake-inn",
+    stilling: "sittende",
     fokus: true,
     navn: "Rotasjon med haken inne",
     kategori: "losne",
@@ -52,6 +56,7 @@ window.EXERCISES = [
   },
   {
     id: "chin-tuck",
+    stilling: "sittende",
     fokus: true,
     navn: "Chin tucks",
     kategori: "styrke",
@@ -62,6 +67,7 @@ window.EXERCISES = [
   },
   {
     id: "haknikk-liggende",
+    stilling: "rygg",
     fokus: true,
     navn: "Haknikk liggende",
     kategori: "styrke",
@@ -73,6 +79,7 @@ window.EXERCISES = [
   },
   {
     id: "hodeloft-liggende",
+    stilling: "rygg",
     fokus: true,
     navn: "Hodeløft med haken inne",
     kategori: "styrke",
@@ -84,6 +91,7 @@ window.EXERCISES = [
   },
   {
     id: "nakkerotasjon",
+    stilling: "sittende",
     navn: "Nakkerotasjon",
     kategori: "bevegelighet",
     varighet: 40,
@@ -93,6 +101,7 @@ window.EXERCISES = [
   },
   {
     id: "sideboy-nakke",
+    stilling: "sittende",
     navn: "Sidebøy av nakken",
     kategori: "toying",
     varighet: 30,
@@ -104,6 +113,7 @@ window.EXERCISES = [
   },
   {
     id: "levator-toy",
+    stilling: "staende",
     navn: "Levator-tøy mot vegg",
     kategori: "toying",
     varighet: 30,
@@ -115,6 +125,7 @@ window.EXERCISES = [
   },
   {
     id: "skulderbladklem",
+    stilling: "sittende",
     navn: "Skulderbladklem",
     kategori: "styrke",
     varighet: 40,
@@ -124,6 +135,7 @@ window.EXERCISES = [
   },
   {
     id: "skuldersirkler",
+    stilling: "staende",
     navn: "Skuldersirkler",
     kategori: "bevegelighet",
     varighet: 30,
@@ -132,6 +144,7 @@ window.EXERCISES = [
   },
   {
     id: "wall-angels",
+    stilling: "staende",
     navn: "Wall angels",
     kategori: "styrke",
     varighet: 45,
@@ -142,6 +155,7 @@ window.EXERCISES = [
   },
   {
     id: "prone-y",
+    stilling: "mage",
     navn: "Y-løft på magen",
     kategori: "styrke",
     varighet: 40,
@@ -152,6 +166,7 @@ window.EXERCISES = [
   },
   {
     id: "brystrygg-ekstensjon",
+    stilling: "sittende",
     navn: "Brystrygg-strekk over stol",
     kategori: "bevegelighet",
     varighet: 40,
@@ -162,6 +177,7 @@ window.EXERCISES = [
   },
   {
     id: "open-book",
+    stilling: "side",
     navn: "Åpen bok",
     kategori: "bevegelighet",
     varighet: 45,
@@ -172,6 +188,7 @@ window.EXERCISES = [
   },
   {
     id: "oyne-sideveis",
+    stilling: "sittende",
     navn: "Øyebevegelser sideveis",
     kategori: "oyne",
     varighet: 30,
@@ -182,6 +199,7 @@ window.EXERCISES = [
   },
   {
     id: "blikk-hode-motsatt",
+    stilling: "sittende",
     fokus: true,
     navn: "Blikk og hode motsatt vei",
     kategori: "oyne",
@@ -192,6 +210,7 @@ window.EXERCISES = [
   },
   {
     id: "blikkstabilisering",
+    stilling: "sittende",
     fokus: true,
     navn: "Blikkstabilisering",
     kategori: "oyne",
@@ -202,6 +221,7 @@ window.EXERCISES = [
   },
   {
     id: "finn-midten",
+    stilling: "sittende",
     fokus: true,
     navn: "Finn midten med lukkede øyne",
     kategori: "oyne",
@@ -211,6 +231,7 @@ window.EXERCISES = [
   },
   {
     id: "naer-fjern-fokus",
+    stilling: "sittende",
     navn: "Nær og fjern fokus",
     kategori: "oyne",
     varighet: 30,
@@ -219,6 +240,7 @@ window.EXERCISES = [
   },
   {
     id: "median-nerveglidning",
+    stilling: "staende",
     navn: "Nerveglidning arm (median)",
     kategori: "nerveglidning",
     varighet: 20,
@@ -229,6 +251,7 @@ window.EXERCISES = [
   },
   {
     id: "radial-nerveglidning",
+    stilling: "staende",
     navn: "Nerveglidning arm (radial)",
     kategori: "nerveglidning",
     varighet: 20,
@@ -239,6 +262,7 @@ window.EXERCISES = [
   },
   {
     id: "ulnar-nerveglidning",
+    stilling: "staende",
     navn: "Nerveglidning arm (ulnar)",
     kategori: "nerveglidning",
     varighet: 20,
@@ -249,6 +273,7 @@ window.EXERCISES = [
   },
   {
     id: "ulnar-bonnestilling",
+    stilling: "staende",
     navn: "Ulnar nerveglidning i bønnestilling",
     kategori: "nerveglidning",
     varighet: 40,
@@ -258,6 +283,7 @@ window.EXERCISES = [
   },
   {
     id: "nakkerotasjon-stottet-skulder",
+    stilling: "staende",
     navn: "Nakkerotasjon med støttet skulder",
     kategori: "losne",
     varighet: 20,
@@ -268,6 +294,7 @@ window.EXERCISES = [
   },
   {
     id: "sideboy-stottet-skulder",
+    stilling: "staende",
     navn: "Sidebøy-avspenning med støttet skulder",
     kategori: "losne",
     varighet: 20,
@@ -278,6 +305,7 @@ window.EXERCISES = [
   },
   {
     id: "bueskytteren",
+    stilling: "staende",
     navn: "Bueskytteren",
     kategori: "bevegelighet",
     varighet: 20,
@@ -287,6 +315,7 @@ window.EXERCISES = [
   },
   {
     id: "ovre-nakke-vegg",
+    stilling: "staende",
     fokus: true,
     navn: "Øvre nakke mot vegg",
     kategori: "losne",
@@ -297,6 +326,7 @@ window.EXERCISES = [
   },
   {
     id: "sleeper-stretch",
+    stilling: "staende",
     idag: false,
     navn: "Sleeper stretch mot vegg",
     kategori: "toying",
@@ -308,6 +338,7 @@ window.EXERCISES = [
   },
   {
     id: "utoverrotasjon-toy",
+    stilling: "staende",
     idag: false,
     navn: "Utoverrotasjon av skulder mot vegg",
     kategori: "toying",
@@ -319,6 +350,7 @@ window.EXERCISES = [
   },
   {
     id: "dorkarm-brysttoy",
+    stilling: "staende",
     navn: "Brysttøy mot vegg",
     kategori: "toying",
     varighet: 30,
@@ -329,6 +361,7 @@ window.EXERCISES = [
   },
   {
     id: "handledd-ekstensor-toy",
+    stilling: "staende",
     idag: false,
     navn: "Tøy oversiden av underarmen",
     kategori: "toying",
@@ -339,6 +372,7 @@ window.EXERCISES = [
   },
   {
     id: "handledd-fleksor-toy",
+    stilling: "staende",
     idag: false,
     navn: "Tøy undersiden av underarmen",
     kategori: "toying",
@@ -349,6 +383,7 @@ window.EXERCISES = [
   },
   {
     id: "pronator-toy",
+    stilling: "staende",
     idag: false,
     navn: "Vri-tøy av underarmen",
     kategori: "toying",
@@ -359,6 +394,7 @@ window.EXERCISES = [
   },
   {
     id: "magepust",
+    stilling: "rygg",
     fokus: true,
     navn: "Rolig magepust",
     kategori: "pust",
@@ -368,6 +404,7 @@ window.EXERCISES = [
   },
   {
     id: "scalener-toy",
+    stilling: "sittende",
     navn: "Tøy av trappemusklene (scalener)",
     kategori: "toying",
     varighet: 30,
@@ -380,6 +417,7 @@ window.EXERCISES = [
   },
   {
     id: "lille-brystmuskel-toy",
+    stilling: "staende",
     navn: "Brysttøy i døråpning, høy albue",
     kategori: "toying",
     varighet: 30,
@@ -390,6 +428,7 @@ window.EXERCISES = [
   },
   {
     id: "brystrygg-skumrulle",
+    stilling: "rygg",
     navn: "Brystrygg over skumrulle",
     kategori: "bevegelighet",
     varighet: 45,
@@ -399,6 +438,7 @@ window.EXERCISES = [
   },
   {
     id: "traa-naala",
+    stilling: "alle-fire",
     navn: "Træ nåla",
     kategori: "bevegelighet",
     varighet: 30,
@@ -409,6 +449,7 @@ window.EXERCISES = [
   },
   {
     id: "ribbeinspust-sidetoy",
+    stilling: "staende",
     navn: "Sidestrekk med pust i ribbeina",
     kategori: "pust",
     varighet: 30,
@@ -418,6 +459,7 @@ window.EXERCISES = [
   },
   {
     id: "nakke-koaktivering-firefot",
+    stilling: "alle-fire",
     fokus: true,
     navn: "Nakkeløft på alle fire",
     kategori: "styrke",
@@ -429,6 +471,7 @@ window.EXERCISES = [
   },
   {
     id: "trapezius-mageliggende",
+    stilling: "mage",
     navn: "Skulderbladløft på magen",
     kategori: "styrke",
     varighet: 60,
@@ -439,6 +482,7 @@ window.EXERCISES = [
   },
   {
     id: "serratus-vegg",
+    stilling: "staende",
     navn: "Skulderbladskyv mot vegg",
     kategori: "styrke",
     varighet: 60,
@@ -450,6 +494,7 @@ window.EXERCISES = [
   },
   {
     id: "brystrygg-aktivering-stol",
+    stilling: "staende",
     navn: "Brystrygg-strekk stående",
     kategori: "styrke",
     varighet: 60,
@@ -460,6 +505,7 @@ window.EXERCISES = [
   },
   {
     id: "serratus-firefot",
+    stilling: "alle-fire",
     navn: "Skulderbladskyv på alle fire",
     kategori: "styrke",
     varighet: 60,
@@ -471,6 +517,7 @@ window.EXERCISES = [
   },
   {
     id: "trapezius-stol",
+    stilling: "staende",
     navn: "Armløft med støtte på stol",
     kategori: "styrke",
     varighet: 60,
@@ -481,6 +528,7 @@ window.EXERCISES = [
   },
   {
     id: "brystrygg-strikk",
+    stilling: "staende",
     idag: false,
     navn: "Brystrygg-strekk med strikk",
     kategori: "styrke",
@@ -492,6 +540,7 @@ window.EXERCISES = [
   },
   {
     id: "nakke-pinne",
+    stilling: "staende",
     idag: false,
     navn: "Nakkemuskler med pinne",
     kategori: "massasje",
@@ -504,6 +553,7 @@ window.EXERCISES = [
   },
   {
     id: "trapezius-pinne",
+    stilling: "staende",
     idag: false,
     navn: "Øvre skulder med pinne i hjørne",
     kategori: "massasje",
@@ -515,6 +565,7 @@ window.EXERCISES = [
   },
   {
     id: "bryst-ball",
+    stilling: "staende",
     idag: false,
     navn: "Brystmuskel med ball",
     kategori: "massasje",
@@ -526,6 +577,7 @@ window.EXERCISES = [
   },
   {
     id: "infraspinatus-ball",
+    stilling: "staende",
     idag: false,
     navn: "Bak på skulderbladet med ball",
     kategori: "massasje",
@@ -537,6 +589,7 @@ window.EXERCISES = [
   },
   {
     id: "rhomboid-ball",
+    stilling: "rygg",
     idag: false,
     navn: "Mellom skulderbladene med ball",
     kategori: "massasje",
@@ -548,6 +601,7 @@ window.EXERCISES = [
   },
   {
     id: "underarm-fleksor-pinne",
+    stilling: "sittende",
     idag: false,
     navn: "Underarm, underside, med pinne",
     kategori: "massasje",
@@ -559,6 +613,7 @@ window.EXERCISES = [
   },
   {
     id: "underarm-ekstensor-pinne",
+    stilling: "sittende",
     idag: false,
     navn: "Underarm, overside, med pinne",
     kategori: "massasje",
@@ -570,6 +625,7 @@ window.EXERCISES = [
   },
   {
     id: "armsirkler-strake-armer",
+    stilling: "staende",
     fokus: true,
     navn: "Armsirkler med strake armer",
     kategori: "styrke",
@@ -581,11 +637,22 @@ window.EXERCISES = [
   },
   {
     id: "floor-angels",
+    stilling: "rygg",
     navn: "Floor angels (engler på gulvet)",
     kategori: "bevegelighet",
     varighet: 60,
     beskrivelse: "Ligg på ryggen med bøyde knær og føttene i gulvet. Legg armene ut til siden med bøyde albuer, så de danner en W med albuene ned mot sidene. Skyv armene rolig opp langs gulvet over hodet, og før dem ned igjen til W.",
     tips: "Hold baksiden av armene og hendene i kontakt med gulvet så langt det går. Ribbeina og korsryggen ligger rolig, og haken er lett inne.",
+    utstyr: ["matte"]
+  },
+  {
+    id: "scapular-push",
+    stilling: "alle-fire",
+    navn: "Scapular push",
+    kategori: "styrke",
+    varighet: 45,
+    beskrivelse: "Stå på alle fire med hendene under skuldrene og strake armer. Press gulvet unna så skulderbladene glir fra hverandre og øvre rygg runder seg litt. Senk rolig så skulderbladene glir mot hverandre. Armene er strake hele tiden.",
+    tips: "Tyngre varianter: på albuene (underarmene i gulvet), eller med strake ben som i en planke. Hold nakken i forlengelse av ryggen.",
     utstyr: ["matte"]
   }
 ];

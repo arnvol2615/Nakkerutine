@@ -200,3 +200,5 @@ textarea {
 .med.pauset #m-sirkel { animation-play-state: paused; }
 .m-tekst { font-size: 1.15rem; max-width: 480px; margin: 16px auto 0; min-height: 5.5em; }
 .liten-tid { font-size: 2rem; color: var(--dempet); }
+
+.okt-liste li.gruppe { border-top: 0; padding: 14px 0 2px; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--aksent); font-weight: 600; }

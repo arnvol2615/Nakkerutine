@@ -17,6 +17,23 @@ const KAT = {
 const MAL = [['losne', 1], ['oyne', 1], ['styrke', 1], ['bevegelighet', 1], ['pust', 1]];
 // Maks antall øvelser per kategori i én økt
 const MAKS = { losne: 2, bevegelighet: 2, oyne: 2, nerveglidning: 1, styrke: 2, toying: 1, pust: 1 };
+// Rekkefølge i dagens økt: stående, sittende, så alt på matta samlet
+const STILLINGER = {
+  staende: { rekkefolge: 1, gruppe: 'Stående' },
+  sittende: { rekkefolge: 2, gruppe: 'Sittende' },
+  'alle-fire': { rekkefolge: 3, gruppe: 'På matta' },
+  mage: { rekkefolge: 4, gruppe: 'På matta' },
+  side: { rekkefolge: 5, gruppe: 'På matta' },
+  rygg: { rekkefolge: 6, gruppe: 'På matta' },
+};
+const stillingAv = e => STILLINGER[e.stilling] || STILLINGER.staende;
+function sorterOkt(ids) {
+  return ids.slice().sort((a, b) => {
+    const ea = byId[a], eb = byId[b];
+    return (stillingAv(ea).rekkefolge - stillingAv(eb).rekkefolge)
+      || ((KAT[ea.kategori]?.rekkefolge ?? 9) - (KAT[eb.kategori]?.rekkefolge ?? 9));
+  });
+}
 const MAAL_SEK = 600;   // ca. 10 minutter
 const KLAR_SEK = 7;     // "gjør deg klar" før hver øvelse
 const BYTT_SEK = 4;     // bytte side
@@ -96,8 +113,7 @@ function lagOkt(seed) {
     if (!e) break;
     leggTil(e);
   }
-  valgt.sort((a, b) => (KAT[a.kategori]?.rekkefolge ?? 9) - (KAT[b.kategori]?.rekkefolge ?? 9));
-  return valgt.map(e => e.id);
+  return sorterOkt(valgt.map(e => e.id));
 }
 
 function dagensPlan(nyVariant = false) {
@@ -109,7 +125,7 @@ function dagensPlan(nyVariant = false) {
     plan = { dato: idag, variant, ids: lagOkt(idag + ':' + variant) };
     lager.sett('plan', plan);
   }
-  return plan;
+  return { ...plan, ids: sorterOkt(plan.ids) };
 }
 
 // ---------- Visning: I dag ----------
@@ -151,11 +167,17 @@ function visIdag() {
   const sek = oks.reduce((s, e) => s + ovelseSek(e), 0);
   $('#dato').textContent = new Date().toLocaleDateString('no', { weekday: 'long', day: 'numeric', month: 'long' });
   $('#okt-info').textContent = `${oks.length} øvelser · ca. ${Math.round(sek / 60)} min`;
-  $('#okt-liste').innerHTML = oks.map(e => `
+  let forrigeGruppe = '';
+  $('#okt-liste').innerHTML = oks.map(e => {
+    const gruppe = stillingAv(e).gruppe;
+    const overskrift = gruppe !== forrigeGruppe ? `<li class="gruppe">${esc(gruppe)}</li>` : '';
+    forrigeGruppe = gruppe;
+    return overskrift + `
     <li>${minibilde(e)}
       <div class="navn">${esc(e.navn)}<br><span class="merke">${esc(KAT[e.kategori]?.navn)}</span></div>
       <span class="sek">${e.sider ? `2 × ${e.varighet}s` : `${e.varighet}s`}</span>
-    </li>`).join('');
+    </li>`;
+  }).join('');
 
   const gjortDager = new Set(historikk().filter(h => h.full).map(h => h.dato));
   const dager = [];
