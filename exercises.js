@@ -374,7 +374,8 @@ window.EXERCISES = [
     beskrivelse: "Sitt oppreist og hold i stolsetet med den ene hånden så skulderen holdes nede. Bøy hodet rolig mot motsatt side, og vri haken lett opp og bort til du kjenner et strekk på forsiden/siden av halsen ned mot kragebeinet. Pust rolig.",
     tips: "Trappemusklene går fra nakken ned til de øverste ribbeina og kan gi stråling mot bryst og arm når de er stramme.",
     forsiktig: "Mildt strekk. Stopp hvis det gir prikking eller stråling ned i armen.",
-    utstyr: ["stol"]
+    utstyr: ["stol"],
+    illustrasjon: "scalener-toy.svg"
   },
   {
     id: "lille-brystmuskel-toy",

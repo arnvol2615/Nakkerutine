@@ -1,11 +1,11 @@
 // Gjør appen tilgjengelig offline. Viser lagret versjon med en gang
 // og henter ny versjon i bakgrunnen (vises ved neste åpning).
-const CACHE = 'nakkerutine-v4';
+const CACHE = 'nakkerutine-v5';
 const FILER = [
   './', 'index.html', 'style.css', 'app.js', 'exercises.js', 'manifest.webmanifest', 'icon.svg',
   'illustrasjoner/hoderulling-blokk.svg', 'illustrasjoner/chin-tuck.svg',
   'illustrasjoner/sideboy-nakke.svg', 'illustrasjoner/oyne-sideveis.svg',
-  'illustrasjoner/ball-bakhode.svg',
+  'illustrasjoner/ball-bakhode.svg', 'illustrasjoner/scalener-toy.svg',
 ];
 
 self.addEventListener('install', e => {

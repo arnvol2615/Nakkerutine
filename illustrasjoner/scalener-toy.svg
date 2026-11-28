@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="200 30 280 310" role="img" aria-label="Sittende, holder i stolsetet med venstre hånd, bøyer hodet mot høyre og vrir haken lett opp mot venstre">
+<style>
+@keyframes tilt { 0%,10%{transform:rotate(0)} 32%,82%{transform:rotate(24deg)} 96%,100%{transform:rotate(0)} }
+@keyframes ansikt { 0%,32%{transform:translate(0,0)} 48%,82%{transform:translate(-7px,-6px)} 96%,100%{transform:translate(0,0)} }
+@keyframes strekk { 0%,32%{opacity:0} 48%,82%{opacity:.9} 96%,100%{opacity:0} }
+#hode { transform-box: view-box; transform-origin: 340px 162px; }
+#strekk { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  #hode { animation: tilt 8s ease-in-out infinite; }
+  #ansikt { animation: ansikt 8s ease-in-out infinite; }
+  #strekk { animation: strekk 8s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) { #hode { transform: rotate(24deg); } #ansikt { transform: translate(-7px,-6px); } #strekk { opacity: .9; } }
+</style>
+<defs><marker id="pil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<!-- Speilvendt så figuren viser venstre side (appen speilvender selv for høyre side) -->
+<g transform="translate(680 0) scale(-1 1)">
+<rect x="268" y="104" width="144" height="150" rx="10" fill="#B4B2A9"/>
+<rect x="246" y="250" width="188" height="14" rx="4" fill="#888780"/>
+<line x1="258" y1="264" x2="258" y2="330" stroke="#888780" stroke-width="8" stroke-linecap="round"/>
+<line x1="422" y1="264" x2="422" y2="330" stroke="#888780" stroke-width="8" stroke-linecap="round"/>
+<rect x="290" y="236" width="44" height="30" rx="12" fill="#3C3489" stroke="#26215C"/>
+<rect x="346" y="236" width="44" height="30" rx="12" fill="#3C3489" stroke="#26215C"/>
+<line x1="304" y1="266" x2="300" y2="322" stroke="#3C3489" stroke-width="22" stroke-linecap="round"/>
+<line x1="376" y1="266" x2="380" y2="322" stroke="#3C3489" stroke-width="22" stroke-linecap="round"/>
+<path d="M276 176 L262 262" stroke="#8A5A3C" stroke-width="24" stroke-linecap="round" fill="none"/>
+<path d="M276 176 L262 262" stroke="#E3B48F" stroke-width="22" stroke-linecap="round" fill="none"/>
+<circle cx="260" cy="266" r="11" fill="#E3B48F" stroke="#8A5A3C"/>
+<path d="M404 176 L420 228 L384 244" stroke="#8A5A3C" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M404 176 L420 228 L384 244" stroke="#E3B48F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M270 244 Q268 182 296 166 L384 166 Q412 182 410 244 Z" fill="#E3B48F" stroke="#8A5A3C"/>
+<path d="M302 176 Q322 184 338 178 M342 178 Q358 184 378 176" fill="none" stroke="#C4936B" stroke-width="1.5"/>
+<line x1="252" y1="124" x2="252" y2="158" stroke="#D85A30" stroke-width="1.5" marker-end="url(#pil)"/>
+<rect x="326" y="118" width="28" height="56" rx="9" fill="#E3B48F" stroke="#8A5A3C"/>
+<path id="strekk" d="M328 128 Q318 150 304 172" fill="none" stroke="#D85A30" stroke-width="5" stroke-linecap="round"/>
+<g id="hode">
+<rect x="327" y="118" width="26" height="44" rx="8" fill="#E3B48F"/>
+<ellipse cx="303" cy="96" rx="7" ry="11" fill="#D9A47C" stroke="#8A5A3C"/>
+<ellipse cx="377" cy="96" rx="7" ry="11" fill="#D9A47C" stroke="#8A5A3C"/>
+<ellipse cx="340" cy="92" rx="37" ry="43" fill="#E3B48F" stroke="#8A5A3C"/>
+<path d="M303 86 Q305 47 340 49 Q375 47 377 86 Q365 66 340 66 Q315 66 303 86Z" fill="#6B4428"/>
+<g id="ansikt">
+<circle cx="327" cy="95" r="2.8" fill="#444441"/>
+<circle cx="353" cy="95" r="2.8" fill="#444441"/>
+<path d="M340 99 L336 110 L344 110" fill="none" stroke="#8A5A3C" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="332" y1="120" x2="348" y2="120" stroke="#8A5A3C" stroke-width="1.5" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+</svg>
