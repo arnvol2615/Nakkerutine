@@ -567,6 +567,16 @@ window.EXERCISES = [
     beskrivelse: "Sitt med underarmen på låret og håndflaten ned. Masser musklene på oversiden av underarmen med den flate siden av pinnen. En avrundet kant kan nå dypere.",
     utstyr: ["pinne/stokk"],
     kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263112/posts/2177385207"
+  },
+  {
+    id: "armsirkler-strake-armer",
+    fokus: true,
+    navn: "Armsirkler med strake armer",
+    kategori: "styrke",
+    varighet: 60,
+    beskrivelse: "Strekk armene rett ut til siden i skulderhøyde. Lag rolige sirkler med strake armer. Bytt retning halvveis. Kan gjøres stående, eller liggende på magen med armene løftet litt fra gulvet.",
+    tips: "Hold skuldrene nede, vekk fra ørene. Liggende: pannen på et håndkle og blikket ned, så nakken er i ro.",
+    utstyr: ["matte (liggende)"]
   }
 ];
 
