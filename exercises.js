@@ -578,6 +578,15 @@ window.EXERCISES = [
     tips: "Hold skuldrene nede, vekk fra ørene. Liggende: pannen på et håndkle og blikket ned, så nakken er i ro.",
     utstyr: ["matte (liggende)"],
     illustrasjon: "armsirkler.svg"
+  },
+  {
+    id: "floor-angels",
+    navn: "Floor angels (engler på gulvet)",
+    kategori: "bevegelighet",
+    varighet: 60,
+    beskrivelse: "Ligg på ryggen med bøyde knær og føttene i gulvet. Legg armene ut til siden med bøyde albuer, så de danner en W med albuene ned mot sidene. Skyv armene rolig opp langs gulvet over hodet, og før dem ned igjen til W.",
+    tips: "Hold baksiden av armene og hendene i kontakt med gulvet så langt det går. Ribbeina og korsryggen ligger rolig, og haken er lett inne.",
+    utstyr: ["matte"]
   }
 ];
 

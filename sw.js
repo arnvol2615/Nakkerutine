@@ -1,7 +1,7 @@
 // Gjør appen tilgjengelig offline.
 // Nett først: når du er på nett hentes alltid nyeste versjon av alle filer
 // (så gamle og nye filer aldri blandes). Uten nett brukes lagret kopi.
-const CACHE = 'nakkerutine-v14';
+const CACHE = 'nakkerutine-v15';
 const FILER = [
   './', 'index.html', 'style.css', 'app.js', 'exercises.js', 'meditasjon.js', 'pose.html', 'pose.js', 'pose-figur.js', 'manifest.webmanifest', 'icon.svg',
   'illustrasjoner/hoderulling-blokk.svg', 'illustrasjoner/chin-tuck.svg',
