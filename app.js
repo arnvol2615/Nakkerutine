@@ -21,6 +21,9 @@ const KLAR_SEK = 7;     // "gjør deg klar" før hver øvelse
 const BYTT_SEK = 4;     // bytte side
 
 const EX = window.EXERCISES || [];
+const RUTINER = (window.RUTINER || []).map(r => ({ ...r, ovelser: r.ovelser.filter(id => EX.some(e => e.id === id)) }));
+// Øvelser som kan velges til dagens økt (idag: false = bare i faste rutiner)
+const EX_IDAG = EX.filter(e => e.idag !== false);
 const byId = Object.fromEntries(EX.map(e => [e.id, e]));
 const $ = s => document.querySelector(s);
 
@@ -79,10 +82,10 @@ function lagOkt(seed) {
   const leggTil = e => { if (e) { valgt.push(e); brukt.add(e.id); } };
   const tid = () => valgt.reduce((s, e) => s + ovelseSek(e), 0);
 
-  for (const [kat, n] of MAL) for (let i = 0; i < n; i++) leggTil(plukk(EX.filter(e => e.kategori === kat)));
+  for (const [kat, n] of MAL) for (let i = 0; i < n; i++) leggTil(plukk(EX_IDAG.filter(e => e.kategori === kat)));
   for (let forsok = 0; forsok < 40 && tid() < MAAL_SEK - 40; forsok++) {
     const antall = k => valgt.filter(v => v.kategori === k).length;
-    const e = plukk(EX.filter(e => ovelseSek(e) <= MAAL_SEK + 40 - tid() && antall(e.kategori) < (MAKS[e.kategori] ?? 9)));
+    const e = plukk(EX_IDAG.filter(e => ovelseSek(e) <= MAAL_SEK + 40 - tid() && antall(e.kategori) < (MAKS[e.kategori] ?? 9)));
     if (!e) break;
     leggTil(e);
   }
@@ -129,6 +132,25 @@ function visIdag() {
     dager.push(`<div class="dag ${gjortDager.has(k) ? 'gjort' : ''} ${i === 0 ? 'idag' : ''}"><span></span>${d.toLocaleDateString('no', { weekday: 'short' }).replace('.', '')}</div>`);
   }
   $('#uke').innerHTML = dager.join('');
+}
+
+// ---------- Visning: Rutiner ----------
+function visRutiner() {
+  $('#rutiner').innerHTML = RUTINER.length ? RUTINER.map(r => {
+    const oks = r.ovelser.map(id => byId[id]);
+    const sek = oks.reduce((s, e) => s + ovelseSek(e), 0);
+    return `<div class="kort okt">
+      <h2>${esc(r.navn)}</h2>
+      <p class="liten">${oks.length} øvelser · ca. ${Math.round(sek / 60)} min${r.kilde ? ' · ' + esc(r.kilde) : ''}</p>
+      ${r.beskrivelse ? `<p>${esc(r.beskrivelse)}</p>` : ''}
+      <ol class="okt-liste">${oks.map(e => `
+        <li>${minibilde(e)}
+          <div class="navn">${esc(e.navn)}<br><span class="merke">${esc(KAT[e.kategori]?.navn)}</span></div>
+          <span class="sek">${e.sider ? `2 × ${e.varighet}s` : `${e.varighet}s`}</span>
+        </li>`).join('')}</ol>
+      <button class="knapp primar stor" data-rutine="${esc(r.id)}">Start ${esc(r.navn)}</button>
+    </div>`;
+  }).join('') : '<p class="liten">Ingen rutiner lagt inn ennå.</p>';
 }
 
 // ---------- Visning: Øvelser ----------
@@ -432,12 +454,16 @@ function lastNed() {
 // ---------- Hendelser ----------
 function byttVis(navn) {
   document.querySelectorAll('.faner button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.vis === navn)));
-  for (const v of ['idag', 'ovelser', 'logg']) $('#vis-' + v).hidden = navn !== v;
-  if (navn === 'ovelser') visBibliotek(); else if (navn === 'logg') visLogg(); else visIdag();
+  for (const v of ['idag', 'rutiner', 'ovelser', 'logg']) $('#vis-' + v).hidden = navn !== v;
+  if (navn === 'ovelser') visBibliotek(); else if (navn === 'logg') visLogg(); else if (navn === 'rutiner') visRutiner(); else visIdag();
   window.scrollTo(0, 0);
 }
 for (const m of MAAL) $(`#logg-${m.k}`).addEventListener('input', e => { $(`#logg-${m.k}-v`).textContent = e.target.value; });
 $('#logg-lagre').addEventListener('click', lagreLogg);
+$('#rutiner').addEventListener('click', e => {
+  const r = RUTINER.find(x => x.id === e.target.closest('[data-rutine]')?.dataset.rutine);
+  if (r) startSpiller(r.ovelser, true);
+});
 $('#logg-last-ned').addEventListener('click', lastNed);
 $('#ferdig-logg').addEventListener('click', () => { $('#ferdig').hidden = true; byttVis('logg'); });
 document.querySelectorAll('.faner button').forEach(b => b.addEventListener('click', () => byttVis(b.dataset.vis)));

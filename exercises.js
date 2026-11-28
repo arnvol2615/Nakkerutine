@@ -13,6 +13,7 @@
 //   illustrasjon  valgfritt, filnavn i mappen illustrasjoner/
 //   kilde         valgfritt, lenke til reel/video
 //   fokus         true = prioriteres i dagens økt (viktigst for deg)
+//   idag          false = brukes bare i faste rutiner, ikke i dagens økt
 //   eksempel      true = generell eksempeløvelse, bytt ut/juster med dine egne
 
 window.EXERCISES = [
@@ -103,12 +104,14 @@ window.EXERCISES = [
   },
   {
     id: "levator-toy",
-    navn: "Tøy bak i nakken på skrå",
+    navn: "Levator-tøy mot vegg",
     kategori: "toying",
     varighet: 30,
     sider: true,
-    beskrivelse: "Drei hodet ca. 45° og se ned mot armhulen. Legg hånden lett på bakhodet og la tyngden av armen gi et mildt tøy.",
-    eksempel: true
+    beskrivelse: "Stå inntil veggen og legg hånden eller albuen høyt opp mot veggen. Drei hodet bort og ned mot motsatt armhule, og beveg deg rolig inn og ut av tøyet.",
+    tips: "Bare et mildt til moderat tøy, ingen smerte.",
+    utstyr: ["vegg"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263193/posts/2177385624"
   },
   {
     id: "skulderbladklem",
@@ -218,21 +221,141 @@ window.EXERCISES = [
     id: "median-nerveglidning",
     navn: "Nerveglidning arm (median)",
     kategori: "nerveglidning",
-    varighet: 30,
+    varighet: 20,
     sider: true,
-    beskrivelse: "Arm ut til siden med håndflaten opp. Bøy håndleddet bakover samtidig som du bøyer hodet mot armen. Bøy så håndleddet ned mens hodet går bort fra armen. Rolig fram og tilbake.",
-    forsiktig: "Skal ikke gjøre vondt eller gi prikking som henger igjen. Gjør bevegelsen mindre om du kjenner mye.",
-    eksempel: true
+    beskrivelse: "Løft hånden opp med håndflaten vendt opp. Strekk albuen ut til siden så fingrene peker ned, og bøy samtidig hodet mot samme side. Tilbake, og gjenta rolig.",
+    forsiktig: "Bare et mildt til moderat strekk. Skal ikke gjøre vondt eller gi prikking som henger igjen.",
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263193/posts/2177385628"
   },
   {
-    id: "dorkarm-brysttoy",
-    navn: "Brysttøy i døråpning",
+    id: "radial-nerveglidning",
+    navn: "Nerveglidning arm (radial)",
+    kategori: "nerveglidning",
+    varighet: 20,
+    sider: true,
+    beskrivelse: "Knyt neven med tommelen inni. Vri armen innover så knokene peker bort fra deg. Løft armen ut til siden og bøy samtidig hodet mot samme side. Tilbake, og gjenta rolig.",
+    forsiktig: "Bare et mildt til moderat strekk, ingen smerte.",
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263193/posts/2177385629"
+  },
+  {
+    id: "ulnar-nerveglidning",
+    navn: "Nerveglidning arm (ulnar)",
+    kategori: "nerveglidning",
+    varighet: 20,
+    sider: true,
+    beskrivelse: "Løft hånden med håndflaten opp og tommelen fram. Før hånden inn mot hodet og bøy samtidig hodet mot samme side. Tilbake, og gjenta rolig.",
+    forsiktig: "Bare et mildt til moderat strekk, ingen smerte.",
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263193/posts/2177385630"
+  },
+  {
+    id: "ulnar-bonnestilling",
+    navn: "Ulnar nerveglidning i bønnestilling",
+    kategori: "nerveglidning",
+    varighet: 40,
+    beskrivelse: "Samle håndflatene foran brystet. Før hendene over til den ene siden og bøy samtidig hodet mot samme side. Tilbake til midten, og så til den andre siden. Vekselvis.",
+    forsiktig: "Bare et mildt til moderat strekk, ingen smerte.",
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263194/posts/2177385642"
+  },
+  {
+    id: "nakkerotasjon-stottet-skulder",
+    navn: "Nakkerotasjon med støttet skulder",
+    kategori: "losne",
+    varighet: 20,
+    sider: true,
+    beskrivelse: "Løft den ene skulderen og la den hvile passivt, for eksempel på en pute du holder i armene eller med den andre hånden. Drei hodet rolig mot samme side, så langt det går uten smerte.",
+    utstyr: ["pute"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263193/posts/2177385619"
+  },
+  {
+    id: "sideboy-stottet-skulder",
+    navn: "Sidebøy-avspenning med støttet skulder",
+    kategori: "losne",
+    varighet: 20,
+    sider: true,
+    beskrivelse: "Løft den ene skulderen og la den hvile passivt på en pute eller den andre hånden. Bøy hodet rolig mot motsatt side, uten smerte, og la nakken slappe av.",
+    utstyr: ["pute"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263193/posts/2177385621"
+  },
+  {
+    id: "bueskytteren",
+    navn: "Bueskytteren",
+    kategori: "bevegelighet",
+    varighet: 20,
+    beskrivelse: "Stå oppreist. Strekk den ene armen fram samtidig som du trekker den andre bakover, så overkroppen roterer. Bytt retning. Hold hodet i ro med blikket rett fram.",
+    tips: "Trener også at hode og overkropp kan bevege seg hver for seg.",
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263193/posts/2177385626"
+  },
+  {
+    id: "ovre-nakke-vegg",
+    fokus: true,
+    navn: "Øvre nakke mot vegg",
+    kategori: "losne",
+    varighet: 30,
+    beskrivelse: "Stå med bakhodet, øvre rygg og korsrygg inntil veggen. Skyv bakhodet oppover langs veggen med et lite nikk. Hold 10 sekunder med hodet rett fram, 10 sekunder dreid litt til den ene siden og 10 sekunder til den andre.",
+    utstyr: ["vegg"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263193/posts/2177385623"
+  },
+  {
+    id: "sleeper-stretch",
+    idag: false,
+    navn: "Sleeper stretch mot vegg",
+    kategori: "toying",
+    varighet: 35,
+    sider: true,
+    beskrivelse: "Stå med siden mot veggen og overarmen mot veggen i skulderhøyde, albuen bøyd. Før skulderen inn i tøy ved å senke underarmen. Press mot den andre hånden i 10 sekunder, slapp av og gå litt lenger. 3 ganger.",
+    utstyr: ["vegg"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263194/posts/2177385633"
+  },
+  {
+    id: "utoverrotasjon-toy",
+    idag: false,
+    navn: "Utoverrotasjon av skulder mot vegg",
     kategori: "toying",
     varighet: 30,
     sider: true,
-    beskrivelse: "Legg underarmen mot dørkarmen i skulderhøyde. Ta et lite steg fram til du kjenner et mildt tøy foran i brystet.",
-    utstyr: ["døråpning"],
-    eksempel: true
+    beskrivelse: "Legg hånden mot veggen med albuen bøyd inntil kroppen. Drei kroppen rolig bort fra hånden så skulderen roteres utover.",
+    utstyr: ["vegg"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263194/posts/2177385634"
+  },
+  {
+    id: "dorkarm-brysttoy",
+    navn: "Brysttøy mot vegg",
+    kategori: "toying",
+    varighet: 30,
+    sider: true,
+    beskrivelse: "Legg hånden høyt opp mot veggen, litt bak kroppen. Drei kroppen rolig bort fra hånden til du kjenner et mildt tøy foran i brystet.",
+    utstyr: ["vegg"],
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263194/posts/2177385635"
+  },
+  {
+    id: "handledd-ekstensor-toy",
+    idag: false,
+    navn: "Tøy oversiden av underarmen",
+    kategori: "toying",
+    varighet: 30,
+    sider: true,
+    beskrivelse: "Strekk armen rett fram og knyt neven. Bøy håndleddet ned, og beveg deg rolig inn og ut av tøyet. Vri gjerne litt med den andre hånden for mer tøy.",
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263194/posts/2177385637"
+  },
+  {
+    id: "handledd-fleksor-toy",
+    idag: false,
+    navn: "Tøy undersiden av underarmen",
+    kategori: "toying",
+    varighet: 30,
+    sider: true,
+    beskrivelse: "Strekk armen rett fram med åpen hånd og fingrene pekende ned. Bruk den andre hånden til å forsterke tøyet. Beveg deg rolig inn og ut av tøyet.",
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263194/posts/2177385639"
+  },
+  {
+    id: "pronator-toy",
+    idag: false,
+    navn: "Vri-tøy av underarmen",
+    kategori: "toying",
+    varighet: 30,
+    sider: true,
+    beskrivelse: "Grip under håndleddet med den andre hånden og vri den strake armen utover. Beveg deg rolig inn og ut av tøyet.",
+    kilde: "https://www.movementworld.com/products/neck-and-upper-body-nerve-release/categories/2155263194/posts/2177385643"
   },
   {
     id: "magepust",
@@ -242,5 +365,29 @@ window.EXERCISES = [
     varighet: 60,
     beskrivelse: "Ligg eller sitt godt. En hånd på magen. Pust inn gjennom nesen i ca. 4 sekunder så magen hever seg, og ut litt lengre, ca. 6 sekunder. La skuldrene og kjeven være tunge.",
     tips: "Roer ned et anspent nervesystem. Fin avslutning på økten."
+  }
+];
+
+// Faste rutiner (vises under fanen «Rutiner»). Øvelsene kjøres i denne rekkefølgen.
+window.RUTINER = [
+  {
+    id: "mobility-1",
+    navn: "Mobility workout 1",
+    beskrivelse: "Nakke, øvre nakke og nerveglidning for armene.",
+    kilde: "Movement World – Neck and upper body nerve release",
+    ovelser: [
+      "nakkerotasjon-stottet-skulder", "sideboy-stottet-skulder", "bueskytteren", "ovre-nakke-vegg",
+      "levator-toy", "median-nerveglidning", "radial-nerveglidning", "ulnar-nerveglidning"
+    ]
+  },
+  {
+    id: "mobility-2",
+    navn: "Mobility workout 2",
+    beskrivelse: "Skulder, bryst og underarmer, avsluttet med nerveglidning.",
+    kilde: "Movement World – Neck and upper body nerve release",
+    ovelser: [
+      "sleeper-stretch", "utoverrotasjon-toy", "dorkarm-brysttoy", "handledd-ekstensor-toy",
+      "handledd-fleksor-toy", "pronator-toy", "median-nerveglidning", "radial-nerveglidning", "ulnar-bonnestilling"
+    ]
   }
 ];

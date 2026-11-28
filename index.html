@@ -15,6 +15,7 @@
   <h1>Nakkerutine</h1>
   <nav class="faner" role="tablist">
     <button role="tab" data-vis="idag" aria-selected="true">I dag</button>
+    <button role="tab" data-vis="rutiner" aria-selected="false">Rutiner</button>
     <button role="tab" data-vis="ovelser" aria-selected="false">Øvelser</button>
     <button role="tab" data-vis="logg" aria-selected="false">Logg</button>
   </nav>
@@ -38,6 +39,10 @@
       <h3>Siste 7 dager</h3>
       <div class="uke" id="uke"></div>
     </div>
+  </section>
+
+  <section id="vis-rutiner" class="vis" hidden>
+    <div id="rutiner"></div>
   </section>
 
   <section id="vis-ovelser" class="vis" hidden>
