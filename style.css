@@ -171,10 +171,32 @@ textarea {
 .logg-liste li { display: flex; flex-direction: column; padding: 8px 0; border-top: 1px solid var(--linje); }
 .faner button { padding: 8px 12px; }
 
-#musikk { font-size: 1.3rem; }
-#musikk.av { opacity: .35; }
+#musikk, #m-musikk { font-size: 1.3rem; }
+#musikk.av, #m-musikk.av { opacity: .35; }
 
 .musikkrad { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
 .musikkrad .knapp { flex: 1; text-align: center; text-decoration: none; color: var(--tekst); padding: 11px 14px; }
 .lenkeknapp { background: none; border: 0; color: var(--aksent); font-size: .85rem; padding: 8px 4px; text-decoration: underline; }
 #spotify-navn { text-align: center; margin-top: 6px; }
+
+/* Faner kan rulle sidelengs på smale skjermer */
+.faner { overflow-x: auto; scrollbar-width: none; }
+.faner::-webkit-scrollbar { display: none; }
+.faner button { white-space: nowrap; flex-shrink: 0; }
+
+/* Meditasjon */
+.pustesirkel { position: relative; width: min(62vw, 240px); aspect-ratio: 1; margin: 24px auto 8px; display: grid; place-items: center; }
+#m-sirkel {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: var(--aksent-lys); border: 2px solid var(--aksent);
+  transform: scale(.55); transition: transform .1s linear;
+}
+#m-pustetekst { position: relative; font-weight: 600; color: var(--aksent-tekst); font-size: 1.1rem; }
+.med.rolig #m-sirkel { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .med.rolig #m-sirkel { animation: rolig-puls 10s ease-in-out infinite; }
+}
+@keyframes rolig-puls { 0%, 100% { transform: scale(.6); } 50% { transform: scale(.85); } }
+.med.pauset #m-sirkel { animation-play-state: paused; }
+.m-tekst { font-size: 1.15rem; max-width: 480px; margin: 16px auto 0; min-height: 5.5em; }
+.liten-tid { font-size: 2rem; color: var(--dempet); }

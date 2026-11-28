@@ -16,6 +16,7 @@
   <nav class="faner" role="tablist">
     <button role="tab" data-vis="idag" aria-selected="true">I dag</button>
     <button role="tab" data-vis="rutiner" aria-selected="false">Rutiner</button>
+    <button role="tab" data-vis="meditasjon" aria-selected="false">Meditasjon</button>
     <button role="tab" data-vis="ovelser" aria-selected="false">Øvelser</button>
     <button role="tab" data-vis="logg" aria-selected="false">Logg</button>
   </nav>
@@ -48,6 +49,10 @@
 
   <section id="vis-rutiner" class="vis" hidden>
     <div id="rutiner"></div>
+  </section>
+
+  <section id="vis-meditasjon" class="vis" hidden>
+    <div id="meditasjoner"></div>
   </section>
 
   <section id="vis-ovelser" class="vis" hidden>
@@ -123,6 +128,24 @@
   <p class="liten neste-ovelse" id="sp-neste"></p>
 </section>
 
+<section id="med-spiller" class="spiller med" hidden aria-live="polite">
+  <div class="spiller-topp">
+    <button class="ikon" id="m-avslutt" aria-label="Avslutt meditasjonen">✕</button>
+    <div class="framdrift"><div id="m-framdrift"></div></div>
+    <button class="ikon musikk-knapp" id="m-musikk" aria-label="Rolig bakgrunnslyd av/på" title="Rolig bakgrunnslyd">♪</button>
+    <button class="ikon" id="m-lyd" aria-label="Opplesning av/på"></button>
+  </div>
+  <div class="spiller-innhold">
+    <p class="fase" id="m-navn"></p>
+    <div class="pustesirkel"><div id="m-sirkel"></div><span id="m-pustetekst"></span></div>
+    <p class="m-tekst" id="m-tekst"></p>
+    <div class="tid liten-tid" id="m-tid">10:00</div>
+  </div>
+  <div class="kontroller">
+    <button class="ikon stor hoved" id="m-pause" aria-label="Pause">❚❚</button>
+  </div>
+</section>
+
 <section id="ferdig" class="spiller ferdig" hidden>
   <div class="spiller-innhold">
     <p class="fase">Ferdig</p>
@@ -134,6 +157,7 @@
 </section>
 
 <script src="exercises.js"></script>
+<script src="meditasjon.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

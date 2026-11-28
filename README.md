@@ -5,6 +5,8 @@ En enkel nettside med en kunnskapsbase over nakkeøvelser og et forslag til dage
 - **I dag**: Dagens økt har fast innhold: én øvelse som løsner øverst i nakken, én for øyne og balanse, én for styrke og kontroll, én for bevegelighet, og rolig pust til slutt. Resten fylles med variasjon. Øvelser merket `fokus: true` velges oftere. Forslaget er det samme hele dagen, og «Nytt forslag» lager et nytt. Øvelser du har gjort de siste to dagene kommer sjeldnere med.
 - **Øktvisning**: Appen styrer tiden. Den piper ved 3-2-1, leser opp neste øvelse og holder skjermen våken.
 - **Rutiner**: Faste programmer med øvelsene i en bestemt rekkefølge, for eksempel rutiner fra en abonnementstjeneste. Kjøres i samme øktvisning.
+- **Meditasjon**: Tre guidede meditasjoner på 10 minutter (rolig pust, kroppsskanning, progressiv avspenning), med opplest tekst og pustesirkel. Manusene ligger i [`meditasjon.js`](meditasjon.js).
+- **Musikk**: ♪ i øktvisningen gir et rolig, generert lydteppe. «Rolig musikk i Spotify» på I dag åpner Secret Garden (eller din egen liste) i Spotify-appen.
 - **Logg**: Gi nakke, svimmelhet og energi en karakter fra 0 til 10 hver dag, med et valgfritt notat. En graf viser de siste 30 dagene og hvilke dager du gjennomførte en økt. Loggen kan lastes ned som regneark.
 - **Øvelser**: Hele biblioteket, med søk og filter. «Prøv denne» kjører én øvelse alene.
 

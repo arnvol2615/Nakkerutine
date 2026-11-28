@@ -227,14 +227,14 @@ function visBibliotek() {
 let lydPa = lager.hent('lyd', true);
 let audio;
 try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch {}
-function pip(frekvens = 880, lengde = 0.12) {
+function pip(frekvens = 880, lengde = 0.12, styrke = 0.25) {
   if (!lydPa) return;
   try {
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     const o = audio.createOscillator(), g = audio.createGain();
     o.frequency.value = frekvens; o.type = 'sine';
     g.gain.setValueAtTime(0.0001, audio.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.25, audio.currentTime + 0.01);
+    g.gain.exponentialRampToValueAtTime(styrke, audio.currentTime + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + lengde);
     o.connect(g).connect(audio.destination);
     o.start(); o.stop(audio.currentTime + lengde + 0.02);
@@ -246,13 +246,13 @@ function finnStemme() {
   stemme = s.find(v => /^(nb|no|nn)/i.test(v.lang)) || null;
 }
 if ('speechSynthesis' in window) { finnStemme(); speechSynthesis.onvoiceschanged = finnStemme; }
-function si(tekst, avbryt = true) {
+function si(tekst, avbryt = true, fart = 1) {
   if (!lydPa || !('speechSynthesis' in window)) return;
   if (avbryt) speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(tekst);
   u.lang = stemme?.lang || 'nb-NO';
   if (stemme) u.voice = stemme;
-  u.rate = 1;
+  u.rate = fart;
   speechSynthesis.speak(u);
 }
 // ---------- Bakgrunnslyd ----------
@@ -310,13 +310,17 @@ function stoppTeppe() {
   setTimeout(() => { stemmer.forEach(({ o }) => o.stop()); lfo.stop(); }, 2200);
 }
 function oppdaterMusikkKnapp() {
-  $('#musikk').classList.toggle('av', !musikkPa);
-  $('#musikk').setAttribute('aria-pressed', String(musikkPa));
+  document.querySelectorAll('#musikk, #m-musikk').forEach(b => {
+    b.classList.toggle('av', !musikkPa);
+    b.setAttribute('aria-pressed', String(musikkPa));
+  });
 }
 
 function oppdaterLydKnapp() {
-  $('#lyd').textContent = lydPa ? '🔊' : '🔇';
-  $('#lyd').setAttribute('aria-pressed', String(lydPa));
+  document.querySelectorAll('#lyd, #m-lyd').forEach(b => {
+    b.textContent = lydPa ? '🔊' : '🔇';
+    b.setAttribute('aria-pressed', String(lydPa));
+  });
 }
 
 // ---------- Spiller ----------
@@ -352,7 +356,7 @@ async function holdSkjermPa(pa) {
   } catch {}
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && sp && !wakeLock) holdSkjermPa(true);
+  if (document.visibilityState === 'visible' && (sp || med) && !wakeLock) holdSkjermPa(true);
 });
 
 function startSpiller(liste, lagre, rutine = null) {
@@ -557,11 +561,135 @@ function lastNed() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+// ---------- Meditasjon ----------
+const MEDITASJONER = window.MEDITASJONER || [];
+const medLogg = () => lager.hent('meditasjoner', []);
+let med = null; // { m, start, brukt, pause, vist, fase, syklus, timer }
+
+function visMeditasjoner() {
+  const logg = medLogg();
+  const igaar = new Date(); igaar.setDate(igaar.getDate() - 1);
+  const naar = d => d === dagNokkel() ? 'i dag' : d === dagNokkel(igaar) ? 'i går' : new Date(d + 'T12:00').toLocaleDateString('no', { day: 'numeric', month: 'short' });
+  $('#meditasjoner').innerHTML = MEDITASJONER.map(m => {
+    const sist = logg.filter(l => l.id === m.id).pop();
+    return `<div class="kort okt">
+      <h2>${esc(m.navn)}</h2>
+      <p class="liten">${Math.round(m.varighet / 60)} min${sist ? ' · sist ' + esc(naar(sist.dato)) : ''}</p>
+      <p>${esc(m.beskrivelse)}</p>
+      <button class="knapp primar stor" data-med="${esc(m.id)}">Start ${esc(m.navn.toLowerCase())}</button>
+    </div>`;
+  }).join('') + '<p class="liten">Tips: slå på ♪ eller start Secret Garden i Spotify før du begynner.</p>';
+}
+
+function startMeditasjon(id) {
+  const m = MEDITASJONER.find(x => x.id === id);
+  if (!m || sp) return;
+  pip(523, 0.6, 0.06); // låser opp lyd på mobil og gir en myk start
+  med = { m, start: performance.now(), brukt: 0, pause: false, vist: -1, fase: '', syklus: -1, timer: null };
+  $('#m-navn').textContent = m.navn;
+  $('#m-tekst').textContent = '';
+  $('#m-pustetekst').textContent = '';
+  $('#med-spiller').classList.toggle('rolig', !m.pust);
+  $('#med-spiller').hidden = false;
+  $('#m-pause').textContent = '❚❚';
+  document.body.style.overflow = 'hidden';
+  holdSkjermPa(true);
+  if (musikkPa) startTeppe();
+  med.timer = setInterval(medTikk, 100);
+  medTikk();
+}
+
+const myk = x => (1 - Math.cos(Math.PI * x)) / 2;
+function medTikk() {
+  if (!med) return;
+  const { m } = med;
+  const tid = med.brukt + (med.pause ? 0 : (performance.now() - med.start) / 1000);
+  if (tid >= m.varighet) return fullforMeditasjon();
+  $('#m-tid').textContent = mmss(Math.ceil(m.varighet - tid));
+  $('#m-framdrift').style.width = (tid / m.varighet) * 100 + '%';
+
+  // Tekst som skal vises/leses nå
+  let idx = -1;
+  m.deler.forEach((d, i) => { if (d.t <= tid) idx = i; });
+  if (idx !== med.vist && idx >= 0) {
+    med.vist = idx;
+    $('#m-tekst').textContent = m.deler[idx].tekst;
+    if (!med.pause) si(m.deler[idx].tekst, true, 0.9);
+  }
+
+  // Pustesirkel
+  const sirkel = $('#m-sirkel');
+  if (m.pust && tid >= m.pust.fra && tid < m.pust.til) {
+    const lengde = m.pust.inn + m.pust.ut;
+    const t = (tid - m.pust.fra) % lengde;
+    const syklus = Math.floor((tid - m.pust.fra) / lengde);
+    const inn = t < m.pust.inn;
+    const skala = inn ? 0.55 + 0.45 * myk(t / m.pust.inn) : 1 - 0.45 * myk((t - m.pust.inn) / m.pust.ut);
+    sirkel.style.transform = `scale(${skala.toFixed(3)})`;
+    const fase = inn ? 'inn' : 'ut';
+    $('#m-pustetekst').textContent = inn ? 'Pust inn' : 'Pust ut';
+    if (fase !== med.fase && !med.pause) {
+      med.fase = fase;
+      // myk tone ved hvert skifte, så det kan følges med lukkede øyne
+      if (lydPa) pip(inn ? 392 : 294, inn ? 0.5 : 0.8, 0.05);
+      // si "inn"/"ut" de første rundene
+      if (syklus < 3) si(inn ? 'Inn' : 'Ut', false, 0.9);
+      med.syklus = syklus;
+    }
+  } else if (m.pust) {
+    sirkel.style.transform = 'scale(0.55)';
+    $('#m-pustetekst').textContent = '';
+  } else {
+    sirkel.style.transform = '';
+  }
+}
+
+function settMedPause(p) {
+  if (!med || med.pause === p) return;
+  if (p) { med.brukt += (performance.now() - med.start) / 1000; window.speechSynthesis?.cancel(); }
+  else med.start = performance.now();
+  med.pause = p;
+  $('#m-pause').textContent = p ? '▶' : '❚❚';
+  $('#m-pause').setAttribute('aria-label', p ? 'Fortsett' : 'Pause');
+  $('#med-spiller').classList.toggle('pauset', p);
+}
+
+function stoppMeditasjon() {
+  if (!med) return;
+  clearInterval(med.timer);
+  med = null;
+  window.speechSynthesis?.cancel();
+  holdSkjermPa(false);
+  stoppTeppe();
+  $('#med-spiller').hidden = true;
+  $('#med-spiller').classList.remove('pauset');
+  document.body.style.overflow = '';
+}
+
+function fullforMeditasjon() {
+  const { m } = med;
+  stoppMeditasjon();
+  pip(523, 1.2, 0.07); setTimeout(() => pip(659, 1.6, 0.06), 400);
+  const logg = medLogg();
+  logg.push({ id: m.id, dato: dagNokkel(), tid: Date.now(), sek: m.varighet });
+  lager.sett('meditasjoner', logg.slice(-500));
+  $('#ferdig-info').textContent = `${m.navn} · ${mmss(m.varighet)} min`;
+  $('#ferdig').hidden = false;
+  visMeditasjoner();
+}
+
+$('#meditasjoner').addEventListener('click', e => { const id = e.target.closest('[data-med]')?.dataset.med; if (id) startMeditasjon(id); });
+$('#m-pause').addEventListener('click', () => settMedPause(!med?.pause));
+$('#m-avslutt').addEventListener('click', stoppMeditasjon);
+$('#m-musikk').addEventListener('click', () => $('#musikk').click());
+$('#m-lyd').addEventListener('click', () => $('#lyd').click());
+
 // ---------- Hendelser ----------
 function byttVis(navn) {
   document.querySelectorAll('.faner button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.vis === navn)));
-  for (const v of ['idag', 'rutiner', 'ovelser', 'logg']) $('#vis-' + v).hidden = navn !== v;
-  if (navn === 'ovelser') visBibliotek(); else if (navn === 'logg') visLogg(); else if (navn === 'rutiner') visRutiner(); else visIdag();
+  for (const v of ['idag', 'rutiner', 'meditasjon', 'ovelser', 'logg']) $('#vis-' + v).hidden = navn !== v;
+  if (navn === 'ovelser') visBibliotek(); else if (navn === 'logg') visLogg(); else if (navn === 'rutiner') visRutiner();
+  else if (navn === 'meditasjon') visMeditasjoner(); else visIdag();
   window.scrollTo(0, 0);
 }
 for (const m of MAAL) $(`#logg-${m.k}`).addEventListener('input', e => { $(`#logg-${m.k}-v`).textContent = e.target.value; });
@@ -585,7 +713,7 @@ $('#forrige').addEventListener('click', () => hoppOvelse(-1));
 $('#avslutt').addEventListener('click', () => { if (confirm('Avslutte økten?')) stoppSpiller(); });
 $('#musikk').addEventListener('click', () => {
   musikkPa = !musikkPa; lager.sett('musikk', musikkPa); oppdaterMusikkKnapp();
-  if (musikkPa && sp) startTeppe(); else stoppTeppe();
+  if (musikkPa && (sp || med)) startTeppe(); else stoppTeppe();
 });
 $('#lyd').addEventListener('click', () => { lydPa = !lydPa; lager.sett('lyd', lydPa); oppdaterLydKnapp(); if (!lydPa) window.speechSynthesis?.cancel(); });
 $('#ferdig-ok').addEventListener('click', () => { $('#ferdig').hidden = true; });
