@@ -55,11 +55,10 @@ window.EXERCISES = [
     fokus: true,
     navn: "Chin tucks",
     kategori: "styrke",
-    varighet: 45,
-    beskrivelse: "Sitt eller stå rett. Trekk haken rett bakover (dobbelthake), hold 2 sekunder, slipp.",
-    tips: "Blikket rett fram – ikke bøy hodet ned.",
-    illustrasjon: "chin-tuck.svg",
-    eksempel: true
+    varighet: 60,
+    beskrivelse: "Sitt eller stå med avslappede skuldre og blikket rett fram. Trekk haken rett bakover (dobbelthake) til du kjenner et lett strekk øverst i nakken mot bakhodet. Hold 5 sekunder, slipp. Ca. 10 ganger.",
+    tips: "Ikke bøy hodet opp eller ned – bevegelsen er rett bakover.",
+    illustrasjon: "chin-tuck.svg"
   },
   {
     id: "haknikk-liggende",
@@ -164,11 +163,11 @@ window.EXERCISES = [
     id: "open-book",
     navn: "Åpen bok",
     kategori: "bevegelighet",
-    varighet: 30,
+    varighet: 45,
     sider: true,
-    beskrivelse: "Ligg på siden med bøyde knær og armene strakt fram. Åpne den øverste armen i en bue over til motsatt side og følg hånden med blikket. Tilbake.",
-    utstyr: ["matte"],
-    eksempel: true
+    beskrivelse: "Ligg på siden med knærne bøyd 90° opp mot brystet og armene strakt fram, håndflate mot håndflate. Løft den øverste armen i en stor bue over til motsatt side og følg hånden med blikket. La skulderbladet synke mot gulvet uten at knærne løfter seg. Ta 2–3 rolige pust i ytterstillingen, og tilbake.",
+    tips: "Løsner brystryggen og ribbeinsleddene. 6–8 ganger per side.",
+    utstyr: ["matte"]
   },
   {
     id: "oyne-sideveis",
@@ -363,8 +362,57 @@ window.EXERCISES = [
     navn: "Rolig magepust",
     kategori: "pust",
     varighet: 60,
-    beskrivelse: "Ligg eller sitt godt. En hånd på magen. Pust inn gjennom nesen i ca. 4 sekunder så magen hever seg, og ut litt lengre, ca. 6 sekunder. La skuldrene og kjeven være tunge.",
-    tips: "Roer ned et anspent nervesystem. Fin avslutning på økten."
+    beskrivelse: "Ligg på ryggen med bøyde knær, én hånd på brystet og én på magen. Pust inn gjennom nesen i ca. 4 sekunder så hånden på magen løfter seg, mens brystet og skuldrene holdes i ro. Pust rolig ut i ca. 6 sekunder.",
+    tips: "Avlaster hjelpemusklene i nakken og rundt de øverste ribbeina. Gjør gjerne 2–3 minutter når du har tid."
+  },
+  {
+    id: "scalener-toy",
+    navn: "Tøy av trappemusklene (scalener)",
+    kategori: "toying",
+    varighet: 30,
+    sider: true,
+    beskrivelse: "Sitt oppreist og hold i stolsetet med den ene hånden så skulderen holdes nede. Bøy hodet rolig mot motsatt side, og vri haken lett opp og bort til du kjenner et strekk på forsiden/siden av halsen ned mot kragebeinet. Pust rolig.",
+    tips: "Trappemusklene går fra nakken ned til de øverste ribbeina og kan gi stråling mot bryst og arm når de er stramme.",
+    forsiktig: "Mildt strekk. Stopp hvis det gir prikking eller stråling ned i armen.",
+    utstyr: ["stol"]
+  },
+  {
+    id: "lille-brystmuskel-toy",
+    navn: "Brysttøy i døråpning, høy albue",
+    kategori: "toying",
+    varighet: 30,
+    sider: true,
+    beskrivelse: "Legg underarmen mot dørkarmen med albuen litt over skulderhøyde. Ta et steg fram og len overkroppen forsiktig framover til du kjenner strekk over brystet og forsiden av skulderen.",
+    tips: "Med albuen høyt treffer du den lille brystmuskelen, som fester på ribbeina og ofte er stram hos dem som sitter mye.",
+    utstyr: ["døråpning"]
+  },
+  {
+    id: "brystrygg-skumrulle",
+    navn: "Brystrygg over skumrulle",
+    kategori: "bevegelighet",
+    varighet: 45,
+    beskrivelse: "Ligg på ryggen med en skumrulle på tvers under øvre del av ryggen og hendene bak hodet. Len deg rolig bakover over rullen og tilbake. Flytt rullen litt opp eller ned og gjenta.",
+    tips: "Hold korsryggen nede og la hodet hvile i hendene. Bevegelsen skal skje i brystryggen, ikke i nakken.",
+    utstyr: ["matte", "skumrulle"]
+  },
+  {
+    id: "traa-naala",
+    navn: "Træ nåla",
+    kategori: "bevegelighet",
+    varighet: 30,
+    sider: true,
+    beskrivelse: "Stå på alle fire. Før den ene armen inn under kroppen mot motsatt side og la skulderen og tinningen synke mot gulvet. Åpne så armen opp mot taket og følg hånden med blikket.",
+    tips: "Roterer brystryggen og ribbeina. Rolig, og pust i ytterstillingene.",
+    utstyr: ["matte"]
+  },
+  {
+    id: "ribbeinspust-sidetoy",
+    navn: "Sidestrekk med pust i ribbeina",
+    kategori: "pust",
+    varighet: 30,
+    sider: true,
+    beskrivelse: "Stå eller sitt. Strekk den ene armen opp og over hodet og len deg rolig til motsatt side. Pust dypt inn i siden av brystkassen som strekkes, så ribbeina utvider seg. 3–4 rolige pust.",
+    tips: "Gir bevegelse mellom ribbeina og kan dempe stramhet som stråler rundt brystkassen."
   }
 ];
 
@@ -388,6 +436,16 @@ window.RUTINER = [
     ovelser: [
       "sleeper-stretch", "utoverrotasjon-toy", "dorkarm-brysttoy", "handledd-ekstensor-toy",
       "handledd-fleksor-toy", "pronator-toy", "median-nerveglidning", "radial-nerveglidning", "ulnar-bonnestilling"
+    ]
+  },
+  {
+    id: "nakke-bryst-ribbein",
+    navn: "Nakke, bryst og ribbein",
+    beskrivelse: "For spenninger mellom nakke, øvre rygg og brystkasse, og stråling mot ribbein og bryst.",
+    kilde: "Egen sammensetning",
+    ovelser: [
+      "brystrygg-skumrulle", "open-book", "traa-naala", "ribbeinspust-sidetoy",
+      "scalener-toy", "lille-brystmuskel-toy", "chin-tuck", "magepust"
     ]
   }
 ];
